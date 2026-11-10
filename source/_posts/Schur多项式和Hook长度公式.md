@@ -6,7 +6,7 @@ url: "schur-polynomials-and-hook-length-formula"
 ---
 \newcommand{\ssyt}{\mathrm{SSYT}}
 
-在数学中有那么一些问题，它们的表述简单而初等，但是解决起来却非常困难，往往需要相当的奇思妙想和深刻的工具。围绕这些问题。不同领域的数学相互交织，演绎出许多奇妙的故事。
+在数学中，有那么一些问题，它们的表述极其初等，但是解决起来却非常困难，往往需要相当的奇思妙想和深刻的工具。围绕这些问题，不同领域的数学相互交织，演绎出许多奇妙的故事。
 
 Young 表就是一个典型的例子，组合数学，表示论，概率论在这里发生了奇妙的交汇。
 
@@ -57,7 +57,7 @@ $$1, 2, 1, 3, 2, 1, 2, 4, 3, 1$$
 1. **每一行从左到右非递减**；
 2. **每一列从上到下严格递增**。
 
-满足上述条件的表格称为半标准 Young 表 (semistandard Young tableaux)，简称为 SSYT；如果一个 SSYT 的所有填入的数字恰好为 $\{1,2,\ldots,n\}$，且每个数字只出现一次，则称其为一个标准 Young 表 (standard Young tableaux)，简称为 SYT。
+满足上述条件的表格称为半标准 Young 表 (semistandard Young tableaux)，简称为 SSYT；如果一个 SSYT 的所有填入的数字恰好为 $\{1,2,\ldots,|\lambda|\}$，且每个数字只出现一次，则称其为一个标准 Young 表 (standard Young tableaux)，简称为 SYT。
 
 :::{.example}
 
@@ -235,7 +235,7 @@ $$h_k(x_1,\ldots,x_n)=\sum_{\begin{subarray}{c}\alpha_1+\alpha_2+\cdots+\alpha_n
 :::
 
 :::{.example}
-$h_2(x_1,\ldots,x_n)=\sum_{i=1}^n x_n^2 + \sum_{1\le i<j\le n}x_ix_j$。
+$h_2(x_1,\ldots,x_n)=\sum_{i=1}^n x_i^2 + \sum_{1\le i<j\le n}x_ix_j$。
 :::
 
 :::{.theorem}
@@ -245,23 +245,7 @@ $h_2(x_1,\ldots,x_n)=\sum_{i=1}^n x_n^2 + \sum_{1\le i<j\le n}x_ix_j$。
 $$s_\lambda(x_1,x_2,\ldots,x_n)=\det\left( h_{\lambda_i-i+j}\right)_{1\leq i,j\leq n}.$$
 :::
 
-:::{.note}
-另一种常见写法是
-$$s_\lambda(x_1,x_2,\ldots,x_n)=\det\left( h_{\lambda_i-i+j}\right)_{1\leq i,j\leq l(\lambda)}.$$
-这没有区别。实际上令 $r=l(\lambda)$，则
-$$\det\left(h_{\lambda_i-i+j}\right)_{1\leq i,j\leq n}=
-\det\left(\begin{array}{cc}
-\begin{array}{l}
-h_{\lambda_1}&h_{\lambda_1+1} &\cdots & h_{\lambda_1+r-1}\\
-h_{\lambda_2-1}&h_{\lambda_2} &\cdots & h_{\lambda_2+r-2}\\
-&  & \cdots & \\
-h_{\lambda_r-(r-1)}&h_{\lambda_r-(r-2)}&\cdots & h_{\lambda_r}
-\end{array} & \Large\ast \\ \Large 0 & \begin{matrix}1&&\\&\ddots&\\&&1\end{matrix}\end{array}\right).
-$$
-显然它等于左上角的主子式。
-:::
-
-证明要用到 [Gessel-Viennot 的不相交格点路径组方法](https://en.wikipedia.org/wiki/Lindstr%C3%B6m%E2%80%93Gessel%E2%80%93Viennot_lemma)。关于这个方法你可以参考我之前的 [一篇博文](/macmahon-formula-plane-partitions)。当然 [@thebook] 中格点路径组一章也是极好的介绍。
+**证明**：我们要用到 [Gessel-Viennot 的不相交格点路径组方法](https://en.wikipedia.org/wiki/Lindstr%C3%B6m%E2%80%93Gessel%E2%80%93Viennot_lemma)。关于这个方法你可以参考我之前的 [一篇博文](/macmahon-formula-plane-partitions)。当然 [@thebook] 中格点路径组一章也是极好的介绍。
 
 关键是要**把每个半标准 Young 表对应到一个不相交的路径组**。
 

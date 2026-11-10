@@ -10,7 +10,7 @@ url: "Rouche-theorem-winding-number"
 <!--more-->
 
 :::{.simple}
-一个人和他的狗在公园里绕着一棵树散步，人和狗各自走的路径都是闭曲线，即经过一段时间后都会回到起点。如果人把狗绳抓的紧一些，使得整个过程中狗**无法接触**到树，则结束后人和狗绕着树走的圈数是一样的，这就是下面这个动画演示的：（树的位置是原点，用一个表盘标记）
+一个人和他的狗在公园里绕着一棵树散步，人和狗各自走的路径都是闭曲线，即经过一段时间后都会回到起点。如果人把狗绳抓的紧一些，使得整个过程中狗和绳子都**不碰触**到树，则结束后人和狗绕着树走的圈数是一样的，这就是下面这个动画演示的：（树的位置是原点，用一个表盘标记）
 
 <div style="display:flex; justify-content:center;">
   <object data="/code/rouche.svg" type="image/svg+xml"
@@ -24,7 +24,7 @@ url: "Rouche-theorem-winding-number"
 
 注意这个结论只要求 $\gamma_1,\gamma_2\colon\ [0,1]\to\mathbb{R}^2$ 是两条连续曲线，并不涉及解析性。因为环绕数和同伦都是拓扑概念，只涉及连续性。
 
-但如果我们考虑 $\gamma_1,\gamma_2$ 分别是单位圆 $S^1\colon\ \{z\in\mathbb{C}:|z|=1\}$ 在两个解析函数 $f,g$ 映射下的像，那事情就变得有趣多了。
+但如果我们考虑 $\gamma_1,\gamma_2$ 分别是单位圆 $S^1=\{z\in\mathbb{C}:|z|=1\}$ 在两个解析函数 $f,g$ 映射下的像，那事情就变得有趣多了。
 
 首先 [幅角原理](https://en.wikipedia.org/wiki/Argument_principle) 给出了环绕数的另一种解释：
 
@@ -40,7 +40,7 @@ url: "Rouche-theorem-winding-number"
 $$f(z) =\frac{z-a}{1-\overline{a}z}\frac{z-b}{1-\overline{b}z}\frac{z-c}{1-\overline{c}z} (z-2-2i),\quad |a|,|b|,|c|<1.$$
 $f(z)$ 在 $S^1$ 的内部有 3 个根 （我用红点标出来了），在 $S^1$ 上不为 0，在 $S^1$ 外部有一个根（图中没有画）。$f(z)$ 的前三个因子构成一个 Blaschke 乘积，它把 $S^1$ 的内部仍然映射为内部，把 $S^1$ 仍然映射为 $S^1$，于是对任何 $z\in S^1$ 有
 $$|f(z)| = |z - 2 - 2i| \geq 2\sqrt{2} - 1,\quad z\in S^1.$$
-所以只要绳子 $l(z)$ 满足 $|l(S^1)| < 2\sqrt{2}-1$，则狗走的路径 $g(S^1)=f(S^1)+l(S^1)$ 就不可能接触到原点。我这里取了 $l(z) = cz$，其中 $c$ 是一个小于 $2\sqrt{2}-1$ 的正实数。
+所以只要绳子 $l(z)$ 满足 $|l(S^1)| < 2\sqrt{2}-1$，则狗走的路径 $g(z)=f(z)+l(z)\,(z\in S^1)$ 就不可能接触到原点。我这里取了 $l(z) = cz$，其中 $c$ 是一个小于 $2\sqrt{2}-1$ 的正实数。
 
 Needham 的书中还介绍了一个有意思的事实：
 
@@ -51,13 +51,12 @@ Needham 的书中还介绍了一个有意思的事实：
 :::{.corollary .unnumbered #connected-component}
 **推论**
 
-设 $\gamma$ 是一条简单闭曲线，内部围的区域为 $\Omega$，$f(z)$ 是一个非常数的解析函数，$f$ 在包含 $\gamma$ 的某个区域内解析。假设有两棵树分别位于 $w_0,\,w_1$ 两点，且人行走的路线 $f(\gamma)$ 到 $w_0$ 的距离始终大于两棵树之间的距离：
+设 $\gamma$ 是一条简单闭曲线，内部围的区域为 $\Omega$，$f(z)$ 是一个非常数的解析函数，$f$ 在包含 $\gamma$ 及其内部的某个区域内解析。假设有两棵树分别位于 $w_0,\,w_1$ 两点，且人行走的路线 $f(\gamma)$ 到 $w_0$ 的距离始终大于两棵树之间的距离：
 $$|f(z)-w_0| > |w_0-w_1|,\quad\forall z\in\gamma.$$
 
 ![注意两棵树位于 $\mathbb{C}\setminus f(\gamma)$ 的同一个连通分支中](/images/rouche/winding_number.svg){width=250}
 
-则 $f(\gamma)$ 关于 $w_0,w_1$ 的环绕数相等，从而 $w_0,w_1$ 在 $\gamma$ 内部的原像个数相同：
-$$\sharp\{z\in \Omega: f(z)=w_0\} = \sharp\{z\in \Omega: f(z)=w_1\}.$$
+则 $f(\gamma)$ 关于 $w_0,w_1$ 的环绕数相等，从而 $w_0,w_1$ 在 $\gamma$ 内部的原像个数相同，其中原像按照重数计算。
 :::
 
 **证明**：根据条件，从 $w_0$ 沿着线段 $[w_0,w_1]$ 移动到 $w_1$ 的过程中始终不会碰触到曲线 $f(\gamma)$，所以 $w_0,w_1$ 必然位于同一连通分支内。$\blacksquare$
@@ -65,14 +64,14 @@ $$\sharp\{z\in \Omega: f(z)=w_0\} = \sharp\{z\in \Omega: f(z)=w_1\}.$$
 利用此推论我们不难得出复分析中的 [开映射定理](https://en.wikipedia.org/wiki/Open_mapping_theorem_(complex_analysis))：
 
 :::{.theorem .unnumbered}
-如果 $U\subseteq\mathbb{C}$ 是开集，$f\colon\ U\to\mathbb{C}$ 是非常数的解析函数，则 $f(U)$ 也是开集。
+如果 $U\subseteq\mathbb{C}$ 是一个区域，$f\colon\ U\to\mathbb{C}$ 是非常数的解析函数，则 $f(U)$ 也是开集。
 :::
 
-**证明**：任取 $z_0\in U$，记 $w_0=f(z_0)$。由于 $f$ 不是常数，所以 $f(z)-w_0$ 的零点都是孤立的。我们可以取 $z_0$ 的一个充分小的闭圆盘 $B_\delta=\{z\in U\mid |z-z_0|\leq\delta\}$ 使得 $f(z)-w_0$ 在 $B_\delta$ 中除了 $z_0$ 以外没有其它零点。特别地，$f(z)-w_0$ 在 $B_\delta$ 的边界 $\gamma =\{|z-z_0|=\delta\}$ 上恒不为 0，从而 $|f(z)-w_0|$ 在 $\gamma$ 上有正的极小值 $e$，即对任何 $z\in\gamma$ 有 $|f(z)-w_0|\geq e$。
+**证明**：任取 $z_0\in U$，记 $w_0=f(z_0)$。由于 $f$ 不是常数，所以 $f(z)-w_0$ 的零点都是孤立的。我们可以取 $z_0$ 的一个充分小的闭圆盘 $D_\delta=\{z\mid |z-z_0|\leq\delta\}$ 使得 $D_\delta$ 包含于 $U$。$f(z)-w_0$ 在 $D_\delta$ 中除了 $z_0$ 以外没有其它零点。特别地，$f(z)-w_0$ 在 $D_\delta$ 的边界 $\gamma =\partial D_\delta=\{|z-z_0|=\delta\}$ 上恒不为 0，从而 $|f(z)-w_0|$ 在 $\gamma$ 上有正的极小值 $e$，即对任何 $z\in\gamma$ 有 $|f(z)-w_0|\geq e$。
 
-现在我们考虑 $w_0$ 的邻域 $V_e=\{|w-w_0|<e\}$。则任何 $w_1\in V_e$ 都满足 @Prev:connected-component 中的条件：
+现在我们考虑 $w_0$ 的邻域 $V_\epsilon=\{|w-w_0|<\epsilon\}$。则任何 $w_1\in V_e$ 都满足 @Prev:connected-component 中的条件：
 
-$$|f(z)- w_0| \geq e > |w_1-w_0|,\quad z\in \gamma.$$
+$$|f(z)- w_0| \geq \epsilon > |w_1-w_0|,\quad z\in \gamma.$$
 
 所以 $w_1$ 在 $\gamma$ 内部至少有一个原像。由 $w_1$ 的任意性可得 $V_e\subset f(U)$ 是 $w_0$ 在 $f(U)$ 中的开邻域，从而 $f(U)$ 是开集。$\blacksquare$
 

@@ -110,7 +110,7 @@ $$v\rightarrow Nv\rightarrow \cdots \rightarrow N^kv\rightarrow 0.$$
 
 对 $V$ 的维数 $\dim V$ 归纳，$\dim V=1$ 时显然结论成立。
 
-现假设结论对所有维数小于 $\dim V$ 的向量空间成立，考虑像空间 $\im(N) = N(V)$。这是一个 $N$- 不变子空间，且由于 $N$ 是幂零线性变换所以 $\dim \im(V)<\dim V$，所以可以对 $\im(V)$ 使用归纳假设：存在 $\im(V)$ 的一组基如下，它们构成 $q$ 条不相交的链 $\mathcal{O}_1,\cdots,\mathcal{O}_q$：
+设结论对所有维数小于 $\dim V$ 的向量空间成立，考虑像空间 $\im(N) = N(V)$。这是一个 $N$- 不变子空间，且由于 $N$ 是幂零线性变换所以 $\dim \im(V)<\dim V$，所以可以对 $\im(V)$ 使用归纳假设：存在 $\im(V)$ 的一组基如下，它们构成 $q$ 条不相交的链 $\mathcal{O}_1,\cdots,\mathcal{O}_q$：
 
 $$\begin{array}{l}&v_{1,1}\rightarrow v_{1,2}\rightarrow\cdots\rightarrow v_{1,n_1}\rightarrow 0.\\&v_{2,1}\rightarrow v_{2,2}\rightarrow\cdots\rightarrow v_{2,n_2}\rightarrow 0.\\&\cdots\\& v_{q,1}\rightarrow v_{q,2}\rightarrow\cdots\rightarrow v_{q,n_q}\rightarrow 0.\end{array}$$
 

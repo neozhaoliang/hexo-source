@@ -18,6 +18,7 @@ url: "coxeter-groups-geometric-realization"
 \newcommand{\shthe}[1]{\dfrac{\sinh #1\theta}{\sinh\theta}}
 \newcommand{\inn}{(\cdot,\cdot)}
 \newcommand{\gl}{\mathrm{GL}}
+\DeclareMathOperator{\tr}{tr}
 
 # 抽象 Coxeter 群
 
@@ -180,52 +181,38 @@ $$\rho: W\to\rho(W)\leqslant\mathrm{O}(V)$$
 $(\rho_s\rho_t)^{m_{s,t}}=1$ 对任何 $s,t\in S$ 成立。
 :::
 
-这个结论的证明在 [@Humphreys90 section 5.3] 和 [@Howlett-note] 中都可以找到，但我更喜欢 Howlett 的做法，把 rank 2 情形的根系具体的算出来。这是最简单，但又非平凡的根系的例子，熟悉它的重要性怎么强调也不为过。
-
 **证明**：当 $s=t$ 时所证即为 $\rho_s^2=1$，由于 $\rho_s$ 是反射这当然是成立的。
 
 下设 $s\ne t$，记 $V_{s,t}={\rm span}\{\alpha_s,\alpha_t\}$，并记 $V_{s,t}^\perp$ 是 $V_{s,t}$ 在 $\inn$ 下的正交补。不难验证 $\rho_s$ 和 $\rho_t$ 限制在 $V_{s,t}^\perp$ 上都是恒等变换。
 
 注意，未必有 $V=V_{s,t}\oplus V_{s,t}^\perp$ 成立，因为 $\inn$ 可能是退化的。但是如果 $\inn$ 限制在 $\mid_{V_{s,t}}$ 是非退化的，那么就有 $V=V_{s,t}\oplus V_{s,t}^\perp$ 就成立。这是双线性型的基本结论。
 
-我们来计算 $\sigma=\rho_s\rho_t$ 的阶。记 $m=m_{s,t}$，分情况讨论：
+我们来计算 $\sigma=\rho_s\rho_t$ 的阶。令 $c=-(\alpha_s,\alpha_t)$，在基 $(\alpha_s,\alpha_t)$ 下，
+$$\rho_s = \begin{pmatrix}
+-1 & 2c \\ 0 & 1
+\end{pmatrix},\quad \rho_t = \begin{pmatrix}
+1 & 0 \\ 2c & -1
+\end{pmatrix}.$$
+于是
+$$\sigma=\rho_s\rho_t =  \begin{pmatrix}
+4c^2-1 & -2c \\ 2c & -1
+\end{pmatrix}.$$
+故
+$$\det \sigma = 1,\quad \tr\sigma = 4c^2-2.$$
 
-:::{.plain #rank2-roots}
-:::
++ 如果 $m = m_{s,t}<\infty$，则 $\sigma$ 在 $V_{s,t}$ 上的两个特征值为 $e^{\pm 2i\pi/m}$。如果 $m>2$，则 $\sigma$ 在 $V_{s,t}$ 上有两个不同特征值，可以对角化，因此其阶恰为 $m$；如果 $m=2$ 则 $\sigma$ 在 $V_{s,t}$ 上的矩阵是 $-I$，阶也恰好是 $m=2$。又因为此时 $V_{s,t}$ 正定，$V = V_{s,t}\oplus V_{s,t}^\perp$，而两个反射在 $V_{s,t}^\perp$ 上都是恒等，因此 $\sigma$ 在整个 $V$ 上的阶也是 $m$。
 
-**1. $m<\infty$**
++ 如果 $m=\infty$，此时 $c=\cosh\theta\ge1$。
+   + 若 $\theta>0$，则 $\tr\sigma = 2\cosh2\theta > 2$，其两个特征值为 $e^{\pm2\theta}$，所以阶为无穷。
+   + 若 $\theta=0$，则
+   $$\sigma=\begin{pmatrix}
+   3 & -2 \\ 2 & 1
+   \end{pmatrix} = I+N,\quad N\ne0, N^2=0.$$
+   所以
+   $$\sigma^n = I + nN\ne I.$$
+   $\sigma$ 仍然是无限阶的。
 
-这时 $\inn$ 限制在 $V_{s,t}$ 上的 Gram 矩阵是
-$$\begin{pmatrix}1&-\cos\theta\\-\cos\theta&1\end{pmatrix},\quad \theta=\frac{\pi}{m}.$$
-这个矩阵是正定的，从而 $\inn\mid_{V_{s,t}}$ 非退化，从而 $V=V_{s,t}\oplus V_{s,t}^\perp$ 成立，而 $\sigma$ 限制在正交补 $V_{s,t}^\perp$ 上是恒等变换，因此 $\sigma$ 在 $V$ 上的阶就等于它在 $V_{s,t}$ 上的阶。
-
-为了简化记号，令 $a_k=\sin (k\theta)/\sin\theta$，直接计算如下：
-$$\begin{aligned}
-&\alpha_s\xrightarrow{\ \rho_t\ }a_1\alpha_s+a_2\alpha_t\xrightarrow{\ \rho_s\ }a_3\alpha_s+a_2\alpha_t\xrightarrow{\ \rho_t\ }a_3\alpha_s+a_4\alpha_t\xrightarrow{\ \rho_s\ }\cdots\\
-&\alpha_t\xrightarrow{\ \rho_s\ }a_2\alpha_s+a_1\alpha_t\xrightarrow{\ \rho_t\ }a_2\alpha_s+a_3\alpha_t\xrightarrow{\ \rho_s\ }a_4\alpha_s+a_3\alpha_t\xrightarrow{\ \rho_t\ }\cdots
-\end{aligned}
-$$
-这两个链的周期都是 $2m$，因为它们的前 $2m$ 项互不相同，第 $2m+1$ 项等于首项：
-$$\begin{aligned}
-a_{2m+1}\alpha_s+a_{2m}\alpha_t&=\sthe{(2m+1)}\alpha_s+\sthe{(2m)}\alpha_t=\alpha_s,\\
-a_{2m}\alpha_s+a_{2m+1}\alpha_t&=\sthe{(2m)}\alpha_s+\sthe{(2m+1)}\alpha_t=\alpha_t.
-\end{aligned}$$
-因此 $\sigma$ 的阶等于 $m$。
-
-**2. $m=\infty$**
-
-这时未必有 $V=V_{s,t}\oplus V_{s,t}^\perp$。但我们可以证明 $\sigma$ 在 $V_{s,t}$ 上的阶是无穷，那么自然它在 $V$ 上的阶也是无穷。
-
-设 $\theta\geq0$ 使得 $a_{s,t}=\cosh\theta$。记 $b_k=\sinh(k\theta)/\sinh\theta$，直接计算：
-$$\begin{aligned}
-&\alpha_s\xrightarrow{\ \rho_t\ }b_1\alpha_s+b_2\alpha_t\xrightarrow{\ \rho_s\ }b_3\alpha_s+b_2\alpha_t\xrightarrow{\ \rho_t\ }b_3\alpha_s+b_4\alpha_t\xrightarrow{\ \rho_s\ }\cdots\\
-&\alpha_t\xrightarrow{\ \rho_s\ }b_2\alpha_s+b_1\alpha_t\xrightarrow{\ \rho_t\ }b_2\alpha_s+b_3\alpha_t\xrightarrow{\ \rho_s\ }b_4\alpha_s+b_3\alpha_t\xrightarrow{\ \rho_t\ }\cdots\end{aligned}
-$$
-当 $a_{s,t}=1$ 时 $\theta=0$，$b_k$ 应当理解为 $\lim_{\theta\to0}\sinh(k\theta)/\sinh(\theta)=k$。
-
-这两个链条永不重复，所以 $\sigma$ 的阶是无穷。
-
-至此命题得证。$\blacksquare$
+$\blacksquare$
 
 后面我们会看到，$W\xrightarrow{\rho}\rho(W)$ 实际上是群同构，这样就把抽象的 Coxeter 群 $W$ 实现为具体的反射群 $\rho(W)$。研究 $\rho(W)$ 并不会丢失 $W$ 的信息。
 

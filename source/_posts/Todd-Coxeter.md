@@ -5,7 +5,7 @@ url: "Todd-Coxeter-and-uniform-polytopes"
 categories: [pywonderland 项目]
 ---
 
-本文介绍我写的一个高颜值的、脱离了低级趣味的小程序：用 Python 和 POV-Ray 绘制各种三维多面体和四维多胞体，代码在 [Github](https://github.com/neozhaoliang/pywonderland/tree/master/src/polytopes) 上。
+本文介绍我写的一个高颜值的、脱离了低级趣味的小程序：用 Python 和 POV-Ray 绘制各种三维多面体和四维多胞体，代码在 [GitHub](https://GitHub.com/neozhaoliang/pywonderland/tree/master/src/polytopes) 上。
 
 以下是用这个程序渲染的一些例子，其中不同颜色的顶点/边/面表示它们在对称群的作用下位于不同的轨道中，具体解释见后。
 
@@ -21,21 +21,21 @@ categories: [pywonderland 项目]
 
     <video src="/images/polytopes/great-icosahedron.mp4" controls></video>
 
-+ 所有的四维均匀多胞体 （除去一个特例 [The grand antiprism](https://en.wikipedia.org/wiki/Grand_antiprism)），比如我的 Github 头像 (runcinated 120-cell)：
++ 所有的四维均匀多胞体 （除去一个特例 [The grand antiprism](https://en.wikipedia.org/wiki/Grand_antiprism)），比如我的 GitHub 头像 (runcinated 120-cell)：
 
-    <img style="margin:0px auto;display:block" width=500 src="/images/polytopes/github-favicon.png"/>
+    <img style="margin:0px auto;display:block" width=500 src="/images/polytopes/GitHub-favicon.png"/>
 
 + 截断的四维正方体 truncated tesseract:
 
     <video src="/images/polytopes/truncated-tesseract.mp4" controls></video>
 
-+ 4d cube:
++ 4D cube:
 
     <img style="margin:0px auto;display:block" width=500 src="/images/polytopes/4-cube.png"/>
 
 + 也可以是非凸的，比如星状正多胞体中的 grand stellated 120-cell:
 
-    <video src="/images/polytopes/grand-stellated-120-cell.mp4" controls>
+    <video src="/images/polytopes/grand-stellated-120-cell.mp4" controls></video>
 
 + 甚至是 5 维欧氏空间中的均匀多胞体，如 5-cube:
 
@@ -53,9 +53,12 @@ categories: [pywonderland 项目]
 
 凸比较好理解，就是指多胞体上任意两点间的连线仍然属于此多胞体，否则就是非凸。上面的例子中 Platonic 多面体、Archimedean 多面体都是凸的；但 Kepler-Poinsot 多面体、星状正多胞体都是非凸的。
 
-均匀这个词就不太好理解了。简单说就是：多胞体的所有顶点都一样，且每个二维的面都是正多边形，每个三维的胞腔都是均匀多面体（这是个递归的定义）。
+均匀这个词就不太好理解了。简单说就是：
 
-要准确解释什么叫所有顶点都一样，就要用到群论的语言：一个多胞体 $P$ 的对称群 $G$ 是欧氏空间中一组正交变换构成的有限群，$G$ 作用在 $P$ 上保持 $P$ 不变。所有顶点都一样的严格说法是 $G$ “传递地”作用在 $P$ 的顶点集上，即对 $P$ 的任何两个顶点 $u,v$，都存在 $g\in G$，$g$ 把 $u$ 映射为 $v$。
+:::{.simple}
+一个有限多胞体称为均匀的，如果它的对称群传递地作用在顶点上，并且它的所有 facets 都是均匀多胞体。递归到底，二维均匀多胞体就是正多边形或正星形多边形。
+:::
+
 
 # 这些图是怎么画出来的？
 
@@ -66,7 +69,7 @@ categories: [pywonderland 项目]
 1. 对于不同的均匀多胞体，应该如何放置这些镜面，并选择初始顶点？
 2. 摆好镜面和初始顶点以后，怎样不重复不遗漏地计算初始顶点的所有镜像？
 
-第一个问题的答案叫做 [Coxeter-Dynkin 图](https://en.wikipedia.org/wiki/Coxeter%E2%80%93Dynkin_diagram)，Coxeter-Dynkin 图是一个带标记信息的无向图，它编码了多胞体的全部信息，即只要知道了多胞体对应的 Coxeter-Dynkin 图，就可以求出该多胞体的所有数据 （仅缩放大小和在空间中的摆放位置除外）。每个均匀多胞体都有一个 Coxeter-Dynkin 图与之对应，但是不同的 Coxeter-Dynkin 图可能描述的是相同的多胞体。
+第一个问题的答案叫做 [Coxeter-Dynkin 图](https://en.wikipedia.org/wiki/Coxeter%E2%80%93Dynkin_diagram)，Coxeter-Dynkin 图是一个带标记信息的无向图，它编码了多胞体的全部信息，即只要知道了多胞体对应的 Coxeter-Dynkin 图，就可以求出该多胞体的所有数据 （仅缩放大小和在空间中的摆放位置除外）。
 
 比如正方体的 Coxeter-Dynkin 图为：
 
@@ -82,7 +85,7 @@ categories: [pywonderland 项目]
 
 此外用圈出的镜面来标记初始顶点的位置，**一个镜面被圈出当且仅当初始顶点不在这个镜面上**。
 
-从而在正方形的情形 $\langle m_0,m_1\rangle=\pi-\pi/4$，$\langle m_1,m_2\rangle=\pi-\pi/3$，$\langle m_0,m_2\rangle=\pi/2$。初始顶点落在 $m_1$ 和 $m_2$ 上但是不属于 $m_0$。
+从而在正方体的情形 $\langle m_0,m_1\rangle=\pi-\pi/4$，$\langle m_1,m_2\rangle=\pi-\pi/3$，$\langle m_0,m_2\rangle=\pi/2$。初始顶点落在 $m_1$ 和 $m_2$ 上但是不属于 $m_0$。
 
 于是这三面镜子可以这样摆放：
 
@@ -96,7 +99,7 @@ $$\langle v_0, n_0\rangle=1,\quad \langle v_0, n_1\rangle=0,\quad\langle v_0, n_
 
 求解这个线性方程组即可。
 
-我们前面提到过，要使得初始顶点的所有镜像恰好构成一个均匀多胞体，镜子之间的夹角必须精心设置，这实际上只有有限种可能。换句话说，只有有限个 Coxeter-Dynkin 图可以给出 3D/4D 的均匀多胞体。在 [维基百科](https://en.wikipedia.org/wiki/Uniform_polytope) 上完整的列出了每种均匀多胞体对应的 Coxeter-Dynkin 图，这里就不再专门列举了，但是特别指出两点：
+我们前面提到过，要使得初始顶点的所有镜像恰好构成一个均匀多胞体，镜子之间的夹角必须精心设置。在除去棱柱、反棱柱及其高维乘积所形成的无穷族以后，这实际上只有有限种可能。在 [维基百科](https://en.wikipedia.org/wiki/Uniform_polytope) 上完整的列出了每种均匀多胞体对应的 Coxeter-Dynkin 图，这里就不再专门列举了，但是特别指出两点：
 
 1. Coxeter-Dynkin 图的标号完全决定了多胞体的对称性，而初始顶点的位置则决定了多胞体的截断类型。
 2. 对偶的多胞体具有相同的 Coxeter-Dynkin 图，只不过要把边的标号从右到左反过来。比如正八面体和正方体的 Coxeter-Dynkin 图是一样的，但是边的标号是 (3, 4)。
@@ -107,7 +110,7 @@ $$\langle v_0, n_0\rangle=1,\quad \langle v_0, n_1\rangle=0,\quad\langle v_0, n_
 
 怎样求出初始顶点在所有镜子中的镜像？有个简单的办法：只要反复地将初始顶点关于每个镜面作反射，算出得到的镜像点的坐标，并与之前得到的点的坐标相比较（浮点数比较需要在一定的误差范围内考虑），直到不再有新的镜像点出现为止，不就得到全部顶点集吗？这个方法确实可行，但是既笨又丑陋：它完全没有用到多胞体具有对称性这一事实！
 
-这个程序采用的是基于符号计算的途径，这个方法可以精准地得出所有顶点/边/面的信息，代价就是涉及的数学略复杂。我们先回忆一下群在集合上的作用的轨道—稳定化子定理：
+这个程序采用的是基于符号计算的途径，这个方法可以精确地得到所有顶点/边/面的信息，代价就是涉及的数学略复杂。我们先回忆一下群在集合上的作用的轨道—稳定化子定理：
 
 :::{.theorem .unnumbered}
 **轨道 — 稳定化子定理**
@@ -137,10 +140,7 @@ $$\langle v_0, n_0\rangle=1,\quad \langle v_0, n_1\rangle=0,\quad\langle v_0, n_
 $$G = \langle\rho_0,\rho_1,\rho_2\ |\ \rho_0^2=\rho_1^2=\rho_2^2=(\rho_0\rho_1)^4=(\rho_1\rho_2)^3=(\rho_0\rho_2)^2=1\rangle.$$
 这是因为反射的平方总是恒等变换，所以 $\rho_i^2=1$。$\rho_0,\rho_1$ 是两个夹角为 $3\pi/4$ 的反射，所以 $\rho_0\rho_1$ 是一个角度为 $3\pi/2$ 的旋转，旋转轴为 $m_0$ 和 $m_1$ 的交线，从而 $(\rho_0\rho_1)^4=1$。$\rho_1\rho_2,\rho_0\rho_2$ 的情形是类似的。[^1]
 
-利用 Todd-Coxeter 算法 （后面有解释） 不难求出这个群包含 48 个元素，罗列如下：
-$$\begin{array}{lll}e&\rho_{0}&\rho_{0}\rho_{1}\\ \rho_{0}\rho_{1}\rho_{0}&\rho_{0}\rho_{1}\rho_{0}\rho_{1}&\rho_{1}\rho_{0}\rho_{1}\\\rho_{1}\rho_{0}&\rho_{1}&\rho_{0}\rho_{2}\\\rho_{2}&\rho_{1}\rho_{2}&\rho_{1}\rho_{2}\rho_{1}\\\rho_{2}\rho_{1}&\rho_{0}\rho_{1}\rho_{2}&\rho_{0}\rho_{1}\rho_{2}\rho_{1}\\\rho_{0}\rho_{2}\rho_{1}&\rho_{0}\rho_{1}\rho_{0}\rho_{2}&\rho_{0}\rho_{1}\rho_{0}\rho_{1}\rho_{2}\\\rho_{0}\rho_{1}\rho_{0}\rho_{1}\rho_{2}\rho_{1}&\rho_{0}\rho_{1}\rho_{0}\rho_{2}\rho_{1}&\rho_{1}\rho_{0}\rho_{1}\rho_{2}\\\rho_{1}\rho_{0}\rho_{2}&\rho_{1}\rho_{0}\rho_{2}\rho_{1}&\rho_{1}\rho_{0}\rho_{1}\rho_{2}\rho_{1}\\\rho_{2}\rho_{1}\rho_{0}&\rho_{2}\rho_{1}\rho_{0}\rho_{1}&\rho_{0}\rho_{2}\rho_{1}\rho_{0}\rho_{1}\\\rho_{0}\rho_{2}\rho_{1}\rho_{0}&\rho_{1}\rho_{0}\rho_{2}\rho_{1}\rho_{0}&\rho_{1}\rho_{0}\rho_{2}\rho_{1}\rho_{0}\rho_{1}\\\rho_{1}\rho_{2}\rho_{1}\rho_{0}\rho_{1}&\rho_{1}\rho_{2}\rho_{1}\rho_{0}&\rho_{0}\rho_{1}\rho_{0}\rho_{2}\rho_{1}\rho_{0}\\\rho_{0}\rho_{1}\rho_{0}\rho_{2}\rho_{1}\rho_{0}\rho_{1}&\rho_{0}\rho_{1}\rho_{2}\rho_{1}\rho_{0}\rho_{1}&\rho_{0}\rho_{1}\rho_{2}\rho_{1}\rho_{0}\\\rho_{1}\rho_{0}\rho_{1}\rho_{2}\rho_{1}\rho_{0}&\rho_{1}\rho_{0}\rho_{1}\rho_{2}\rho_{1}\rho_{0}\rho_{1}&\rho_{0}\rho_{1}\rho_{0}\rho_{1}\rho_{2}\rho_{1}\rho_{0}\rho_{1}\\\rho_{0}\rho_{1}\rho_{0}\rho_{1}\rho_{2}\rho_{1}\rho_{0}&\rho_{2}\rho_{1}\rho_{0}\rho_{1}\rho_{2}&\rho_{1}\rho_{2}\rho_{1}\rho_{0}\rho_{1}\rho_{2}\\\rho_{0}\rho_{2}\rho_{1}\rho_{0}\rho_{1}\rho_{2}&\rho_{0}\rho_{1}\rho_{2}\rho_{1}\rho_{0}\rho_{1}\rho_{2}&\rho_{1}\rho_{0}\rho_{2}\rho_{1}\rho_{0}\rho_{1}\rho_{2}\\\rho_{1}\rho_{0}\rho_{1}\rho_{2}\rho_{1}\rho_{0}\rho_{1}\rho_{2}&\rho_{0}\rho_{1}\rho_{0}\rho_{2}\rho_{1}\rho_{0}\rho_{1}\rho_{2}&\rho_{0}\rho_{1}\rho_{0}\rho_{1}\rho_{2}\rho_{1}\rho_{0}\rho_{1}\rho_{2}\end{array}
-$$
-由于在正方形的 Coxeter-Dynkin 图中只有镜面 $m_0$ 是被圈出的，即初始顶点 $v_0$ 落在 $m_1$ 和 $m_2$ 上，但不属于 $m_0$，所以反射 $\rho_1,\rho_2$ 保持 $v_0$ 不动，$\rho_0$ 将 $v_0$ 映射为其关于 $m_0$ 的镜像，于是 $v_0$ 的稳定化子群是 [^2]
+利用 Todd-Coxeter 算法 （后面有解释） 不难求出这个群包含 48 个元素，即 $|G|=48$。由于在正方体的 Coxeter-Dynkin 图中只有镜面 $m_0$ 是被圈出的，即初始顶点 $v_0$ 落在 $m_1$ 和 $m_2$ 上，但不属于 $m_0$，所以反射 $\rho_1,\rho_2$ 保持 $v_0$ 不动，$\rho_0$ 将 $v_0$ 映射为其关于 $m_0$ 的镜像，于是 $v_0$ 的稳定化子群是 [^2]
 $$H=\langle \rho_1, \rho_2\ |\ \rho_1^2=\rho_2^2=(\rho_1\rho_2)^3=e\rangle.$$
 显然 $H$ 就是二面体群 $D_3$，所以 $|H|=6$，从而 $|G/H|=8$。利用 Todd-Coxeter 算法可得其一组右陪集代表元为
 $$\begin{array}{llll}e&\rho_{0}&\rho_{0}\rho_{1}&\rho_{0}\rho_{1}\rho_{0}\\\rho_{0}\rho_{1}\rho_{2}&\rho_{0}\rho_{1}\rho_{0}\rho_{2}&\rho_{0}\rho_{1}\rho_{0}\rho_{2}\rho_{1}&\rho_{0}\rho_{1}\rho_{0}\rho_{2}\rho_{1}\rho_{0}\end{array}
@@ -149,16 +149,16 @@ $$
 $$v_0(\rho_0\rho_1)=(v_0\rho_0)\rho_1=(v_0M_0)\rho_1=v_0M_0M_1.$$
 其中 $v_0$ 写成行向量的形式，每个 $M_i$ 是对称矩阵。
 
-计算边/面/胞腔的原理是类似的，但考虑的细节要多一些。比如我们想求出所有关于第 $i\,(i=0,1,2)$ 个镜面 $m_i$ 反射生成的类型为 $i$ 的边，可以这样做：
+计算边/面/胞体的原理是类似的，但考虑的细节要多一些。比如我们想求出所有关于第 $i\,(i=0,1,2)$ 个镜面 $m_i$ 反射生成的类型为 $i$ 的边，可以这样做：
 
 1. 检查初始顶点 $v_0$ 是否落在 $m_i$ 上。如果答案为是，那么关于此镜面的反射保持 $v_0$ 不变，此多面体不含类型 $i$ 的边。否则设 $v_0$ 关于 $m_i$ 的镜像为 $v_1$，则 $(v_0, v_1)$ 构成一条类型为 $i$ 的边 $e$。
-2. 关于 $m_i$ 的反射 $\rho_i$ 把 $v_0$ 和 $v_1$ 互换，从而保持 $e$ 不变。**注意其它任何与 $m_i$ 垂直并且包含初始点 $v_0$ 的镜面反射也会保持 $e$ 不变**。在正方形的情形中，反射 $\rho_0$ 互换 $e$ 的两端因而保持 $e$ 不变，此外镜面 $m_0$ 和 $m_2$ 是垂直的，且 $v_0$ 包含在 $m_2$ 中，所以反射 $\rho_2$ 保持 $e$ 上的每个点不变，于是 $e$ 的稳定化子群为 $H=\langle \rho_0,\rho_2 \rangle$。显然 $H$ 同构于 $\mathbb{Z}_2\times\mathbb{Z}_2$，所以 $|H|=4$，从而 $|G/H|=12$，即正方体有 12 条边 [^3]。
+2. 关于 $m_i$ 的反射 $\rho_i$ 把 $v_0$ 和 $v_1$ 互换，从而保持 $e$ 不变。**注意其它任何与 $m_i$ 垂直并且包含初始点 $v_0$ 的镜面反射也会保持 $e$ 不变**。在正方体的情形中，反射 $\rho_0$ 互换 $e$ 的两端因而保持 $e$ 不变，此外镜面 $m_0$ 和 $m_2$ 是垂直的，且 $v_0$ 包含在 $m_2$ 中，所以反射 $\rho_2$ 保持 $e$ 上的每个点不变，于是 $e$ 的稳定化子群为 $H=\langle \rho_0,\rho_2 \rangle$。显然 $H$ 同构于 $\mathbb{Z}_2\times\mathbb{Z}_2$，所以 $|H|=4$，从而 $|G/H|=12$，即正方体有 12 条边 [^3]。
 3. 求出 $G/H$ 的一组陪集代表元并作用在 $e$ 上得出全部类型为 $i$ 的边。
 
 求面的情形复杂一些，基本原理是这样的：
 
-1. 对 $i\ne j$，如果初始顶点 $v_0$ 不同时属于镜面 $i$ 和镜面 $j$，则旋转 $\rho_i\rho_j$ 就可以生成一个面 $f$。需要注意的是，如果这两个镜面恰好垂直，则必须二者均不包含 $v_0$ 才能得到一个非退化的面，这个面是个正方形。在正方体的情形，$\rho_0\rho_1$ 可以生成一个面，$\rho_0\rho_2$（两镜面垂直但只有一个镜面包含 $v_0$）和 $\rho_1\rho_2$（两镜面均包含 $v_0$）都不能给出面。
-2. $f$ 的稳定化子群是由 $\rho_i,\rho_j$ 和那些包含 $v_0$ 且与 $m_i,m_j$ 均垂直的镜面反射生成。在正方形的情形是 $H=\langle \rho_0,\rho_1 \rangle$ [^4]，显然 $H$ 同构于二面体群 $D_8$，因此 $|H|=8$，$|G/H|=6$，即正方体有 6 个面。
+1. 对 $i\ne j$，如果初始顶点 $v_0$ 不同时属于镜面 $i$ 和镜面 $j$，则旋转 $\rho_i\rho_j$ 就可以生成一个面 $f$。需要注意的是，如果这两个镜面恰好垂直，则必须二者均不包含 $v_0$ 才能得到一个非退化的面，这个面是个正方体。在正方体的情形，$\rho_0\rho_1$ 可以生成一个面，$\rho_0\rho_2$（两镜面垂直但只有一个镜面包含 $v_0$）和 $\rho_1\rho_2$（两镜面均包含 $v_0$）都不能给出面。
+2. $f$ 的稳定化子群是由 $\rho_i,\rho_j$ 和那些包含 $v_0$ 且与 $m_i,m_j$ 均垂直的镜面反射生成。在正方体的情形是 $H=\langle \rho_0,\rho_1 \rangle$ [^4]，显然 $H$ 同构于二面体群 $D_4$，因此 $|H|=8$，$|G/H|=6$，即正方体有 6 个面。
 
 总之关键的步骤都是给定群 $G$ 和某个子群 $H$，求 $G/H$ 的一组陪集代表元。
 
@@ -170,7 +170,7 @@ Todd-Coxeter 算法在许多抽象代数或者群论的教材都有，用到的�
 
 中的 coset enumeration 一章。我个人认为这是讲解 Todd-Coxeter 算法最棒的文献。
 
-Todd-Coxeter 算法非常类似玩数独游戏，这里要填的表是一个变化的二维数组 $T$，$T$ 的行 $i$ 代表第 $i$ 个右陪集，$T$ 的列 $j$ 代表第 $j$ 个生成元 $\rho_j$，$T[i][j]$ 的值等于 $\rho_j$ 右乘以第 $i$ 个陪集后得到的陪集。初始时，我们知道肯定有一个陪集，就是 $H$ 自身，还有没有其它的陪集我们不清楚。算法的主要流程就是根据 $G$ 和 $H$ 的表现中包含的关系来发现新的陪集并填入表中，直到无法找到新的陪集为止。最终得到的 $T$ 实际上是 $G/H$ 的 schreier 图的邻接矩阵，它记录了 $G/H$ 的陪集间的乘法关系，由 $T$ 出发我们很容易求出这些陪集的 word 表示。
+Todd-Coxeter 算法非常类似玩数独游戏，这里要填的表是一个变化的二维数组 $T$，$T$ 的行 $i$ 代表第 $i$ 个右陪集，$T$ 的列 $j$ 代表第 $j$ 个生成元 $\rho_j$，$T[i][j]$ 的值等于 $\rho_j$ 右乘以第 $i$ 个陪集后得到的陪集。初始时，我们知道肯定有一个陪集，就是 $H$ 自身，还有没有其它的陪集我们不清楚。算法的主要流程就是根据 $G$ 和 $H$ 的表现中包含的关系来发现新的陪集并填入表中，直到无法找到新的陪集为止。最终得到的 $T$ 实际上是 $G/H$ 的 Schreier 图的邻接矩阵，它记录了 $G/H$ 的陪集间的乘法关系，由 $T$ 出发我们很容易求出这些陪集的 word 表示。
 
 :::{.example .unnumbered}
 设 $G$ 是正方体的对称群，其表现为
@@ -261,7 +261,7 @@ $$G = \langle\rho_0,\rho_1,\rho_2\ |\ \rho_0^2=\rho_1^2=\rho_2^2=(\rho_0\rho_1)^
 |$H_0$ |1 | 0 | 0 |
 |$H_1$ |0 | 2 | $\phantom{}$ |
 |$H_2$ |3 | 1 | $\phantom{}$ |
-|$H_3$ |2 | $\phantom{}$ |$\phantom{}$ | $\phantom{}$ |
+|$H_3$ |2 | $\phantom{}$ |$\phantom{}$ |
 
 于是现在关系变成了
 
@@ -434,21 +434,21 @@ $$G = \langle\rho_0,\rho_1,\rho_2\ |\ \rho_0^2=\rho_1^2=\rho_2^2=(\rho_0\rho_1)^
 
 Great dodecahedron 可以这样得到：沿着正二十面体的边从顶点 $Q$ 走到 $A$，右手边的面是三角形 $\Delta OAQ$，接下来的第一条边应该是 $AO$，我们跳过这条边，选择第二条边 $AK$，到达 $K$ 后继续选择右手边的第二条边，这样绕着 $O$ 一圈下来共经过 5 条边，它们正好围成 Great dodecahedron 的一个面。对正二十面体的其它边也如此操作会得到 Great dodecahedron 其它的面。
 
-像这样对一个多面体，保持它的顶点和边的集合不变，但是每次选择右手边的第 $k$ 个边走下去绕一圈获得一个面，这样构造新多面体的方法叫做 **Facetting 手术**。在我们这个项目中 $k$ 总是等于 2。
+像这样对一个多面体，保持它的顶点和边的集合不变，但是每次选择右手边的第 $k$ 个边走下去绕一圈获得一个面，这样构造新多面体的方法叫做 **faceting 手术**。在我们这个项目中 $k$ 总是等于 2。
 
 我们来导出正二十面体的对称群 $G$ 和 Great dodecahedron 的对称群 $K$ 之间的关系。
 
 来看三角形 $\Delta OAB$，它的三个内角分别是 $\angle OAB=2\pi/5$，$\angle OBA=\pi/2$，$\angle AOB=\pi/5$，它包含三个与 $\Delta ABC$ 全等的三角形，关于其三条边 $OA,OB,AB$ 的反射分别是 $\tau_1=\rho_1\rho_2\rho_1,\tau_0=\rho_0,\tau_2=\rho_2$ [^5]。
 
-Facetting 操作 $\varphi_k$ 用群的语言来描述就是（记住 $k=2$）
+faceting 操作 $\varphi_k$ 用群的语言来描述就是（记住 $k=2$）
 $$G=\langle \rho_0,\rho_1,\rho_2\rangle\xrightarrow{\ \varphi_k\ }\langle\rho_0,\rho_1(\rho_2\rho_1)^{k-1},\rho_2\rangle=\langle\tau_0,\tau_1,\tau_2\rangle=K.$$
 一般来说 $K$ 是 $G$ 的子群，但在这里 $G$ 和 $K$ 就是同一个群。我们不解释为什么 $G=K$，这里只承认这一点，然后借助这个事实来说明 $K$ 就是 Great dodecahedron 的对称群。
 
-首先 $\langle \tau_1,\tau_2\rangle=\langle \rho_1,\rho_2\rangle$ 是顶点 $A$ 的稳定化子群，所以 Great dodecahedron 和正二十面体的顶点集是一样的。但 $\tau_1\tau_2$ 是一个角度为 144 度的旋转，这一点和 $\rho_1\rho_2$ 是一个 72 度的旋转不同，所以 Great dodecahedron 的 vertex configure 是一个五角星，而不像正二十面体那样是一个五边形。
+首先 $\langle \tau_1,\tau_2\rangle=\langle \rho_1,\rho_2\rangle$ 是顶点 $A$ 的稳定化子群，所以 Great dodecahedron 和正二十面体的顶点集是一样的。但 $\tau_1\tau_2$ 是一个角度为 144 度的旋转，这一点和 $\rho_1\rho_2$ 是一个 72 度的旋转不同，所以 Great dodecahedron 的 vertex configuration 是一个五角星，而不像正二十面体那样是一个五边形。
 
 其次 $\langle\tau_0,\tau_2\rangle=\langle\rho_0,\rho_2\rangle$ 为边 $AQ$ 的稳定化子群，所以 Great dodecahedron 的边集和正二十面体也是一样的。
 
-它俩的区别在于边组成面的方式不一样。$\langle\tau_0,\tau_1\rangle$ 是 Great dodecahedron 面的稳定化子群，注意到 $\tau_1$ 是关于 $AO$ 的反射，它会把 $AQ$ 映射为 $AK$，这正对应选择第 $k$ 条边的操作。$\tau_0\tau_1$ 是一个绕着顶点 $O$ 的角度为 $2\pi/5$ 的旋转，所以 $AQ$ 在子群 $\langle \tau_0,\tau_1\rangle$ 作用下会绕 $O$ 转一圈，正对应 Facetting 操作得到的一个面。
+它俩的区别在于边组成面的方式不一样。$\langle\tau_0,\tau_1\rangle$ 是 Great dodecahedron 面的稳定化子群，注意到 $\tau_1$ 是关于 $AO$ 的反射，它会把 $AQ$ 映射为 $AK$，这正对应选择第 $k$ 条边的操作。$\tau_0\tau_1$ 是一个绕着顶点 $O$ 的角度为 $2\pi/5$ 的旋转，所以 $AQ$ 在子群 $\langle \tau_0,\tau_1\rangle$ 作用下会绕 $O$ 转一圈，正对应 faceting 操作得到的一个面。
 
 我们来找出 $\tau_0,\tau_1,\tau_2$ 之间隐藏的一条生成关系：
 
@@ -504,22 +504,13 @@ $$(v_0, v_0r_0)\xrightarrow{\ r_1\ }(v_0r_1, v_0r_0r_1) = (v_0r_1, v_0r_2).$$
 
 这里介绍的方法也适用于其它的 snub 多面体以及 snub 24-cell。
 
-#  多面体的顶点投影到 Coxeter 平面
-
-项目中还实现了一个 `draw_on_coxeter_plane(*args, **kwargs)` 方法，用于绘制将多面体的顶点投影到其 Coxeter 平面上后得到的图案，例如下图显示的是将 600-cell 的 120 个顶点投影到其 Coxeter 平面上的结果：
-
-<img style="margin:0px auto;display:block" src="/images/polytopes/600-cell.svg" width="350"/>
-
-你可以和 [wikipedia 上的效果](https://en.wikipedia.org/wiki/600-cell#2D_projections) 比较一下。
-
-
 # 附录：手算 Todd-Coxeter
 
 对简单的群，Todd-Coxeter 算法完全可以用手算快速得出结果。我非常推荐 Borcherds 的视频，他的演示非常精彩：
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/BHezLvEH1DU?si=fw7X2z37wZEYcIG-" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
-仿照 Borcherds 的方法，前面正方形的例子可以很快写出来：
+仿照 Borcherds 的方法，我们来计算正方体的对称群中，由前两个顶点构成的子群 $H$ 的陪集 $G/H$ 的乘法表：
 
 <img style="margin:0px auto;display:block" src="/images/polytopes/todd-coxeter.svg" width="600"/>
 
@@ -534,9 +525,9 @@ $$(v_0, v_0r_0)\xrightarrow{\ r_1\ }(v_0r_1, v_0r_0r_1) = (v_0r_1, v_0r_2).$$
 
 [^1]: 你可能要问了，你怎么就敢肯定这个群的表现恰好就包含这些生成关系，而不会包含其它什么隐藏的生成关系呢？这是个好问题，回答起来并不容易，答案是对凸的多胞体而言这些生成关系确实给出了其对称群的一个表现，但是对星状多面体而言则未必。事实上星状多面体都和某个凸多面体有相同的对称群，但是群表现是不一样的 （需要补上额外的生成关系）。这其中的根本原因是凸多面体的镜面法向量之间的夹角都形如 $\pi-\pi/m$，这里 $m$ 是整数，这保证了所有镜面围成的凸锥构成一个基本区域。而星状多面体的镜面所夹的二面角至少有一个形如 $\pi-\pi/p$，其中 $p$ 是一个非整数的有理数，这时所有镜面围成的凸锥并不是基本区域，在对称群的作用下这个凸锥会被覆盖若干次。见 Vinberg 的文章 "Discrete linear groups generated by reflections" 和 Coxeter 的著作 "The beauty of geometry: twelve essays".
 
-[^2]: 以本文介绍的知识，这里似乎应该说 $H$ 保持 $v_0$ 不变，从而 $v_0$ 的稳定化子群包含 $H$，怎么能断言 $v_0$ 的稳定化子群就等于 $H$ 呢？这实际上是 Coxeter 群的一个性质：在 Coxeter 群 $W$ 的标准几何实现中，对其基本区域闭包中的任何一点 $v$，$v$ 的稳定化子群是一个标准椭圆子群，其生成元恰好由超平面包含 $v$ 的那些单反射组成。
+[^2]: 以本文介绍的知识，这里似乎应该说 $H$ 保持 $v_0$ 不变，从而 $v_0$ 的稳定化子群包含 $H$，怎么能断言 $v_0$ 的稳定化子群就等于 $H$ 呢？这实际上是 Coxeter 群的一个性质：在 Coxeter 群 $W$ 的标准几何实现中，对其基本区域闭包中的任何一点 $v$，$v$ 的稳定化子群是一个标准抛物子群，其生成元恰好由超平面包含 $v$ 的那些单反射组成。
 
-[^3]: 道理与注解 2 类似。易见边 $e$ 的稳定化子群 $H$ 就是 $e$ 的中点的稳定化子群，这也是一个标准椭圆子群，由那些包含 $e$ 的中点的镜面对应的单反射生成。这样的镜面只能是 $\rho_i$ 和那些与 $m_i$ 垂直且包含 $v_0$ 的镜面。
+[^3]: 道理与注解 2 类似。易见边 $e$ 的稳定化子群 $H$ 就是 $e$ 的中点的稳定化子群，这也是一个标准抛物子群，由那些包含 $e$ 的中点的镜面对应的单反射生成。这样的镜面只能是 $\rho_i$ 和那些与 $m_i$ 垂直且包含 $v_0$ 的镜面。
 
 [^4]: 解释与注解 2, 3 类似。
 

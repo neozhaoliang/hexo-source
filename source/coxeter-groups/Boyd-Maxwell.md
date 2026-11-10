@@ -404,7 +404,7 @@ $\blacksquare$
 
 **证明**：如果 $W$ 没有实的基本权，那么双曲说明删掉任何一个顶点后的子图都是有限或者仿射的，即 $\Gamma$ 的 level $\le1$，矛盾。所以 $W$ 有实的基本权，从而 $\tcr\ne\emptyset$。
 
-我们只要再证明 $\tcr$ 包含那些非实的基本权 $(\omega_s, \omega_s)\leq 0$ 即可。若如此，则 $\tcr$ 包含全部基本权 $\Delta^\ast$，从而也包含 $\cone{\Delta^\ast}=\barfd$，再结合 $\tcr$ 是 $W$- 不变的，即得 $\tcr$ 包含 $\bigcup\limits_{w\in W}w\barfd=\tc$，从而包含 $\cl{\tc}$。
+我们只要再证明 $\tcr$ 包含那些非实的基本权 $(\omega_s, \omega_s)\leq 0$ 即可。若如此，则 $\tcr$ 包含全部基本权 $\Delta^\ast$，从而也包含 $\cone{\Delta^\ast}=\barfd$，再结合 $\tcr$ 是 $W$-不变的，即得 $\tcr$ 包含 $\bigcup\limits_{w\in W}w\barfd=\tc$，从而包含 $\cl{\tc}$。
 
 设 $\omega_s$ 是任一非实的基本权，记 $I=S-\{s\}$，$W_I$ 为标准抛物子群。
 $$V_I=\span\{\alpha_t\mid t\ne s\}$$
@@ -416,21 +416,13 @@ $$V_I=\span\{\alpha_t\mid t\ne s\}$$
 
 取轨道平均
 $$v = \sum_{w\in W_J}w(\omega_t).$$
-显然 $v\in\tcr$，并且 $W_J$ 固定 $v$。
+显然 $v\in\tcr$，并且 $W_J$ 固定 $v$。注意到 $v\ne 0$，否则
+$$\omega_t = -\sum_{w\in W_J,\ w\ne 1}w(\omega_t).$$
+两边都在 $\tc$ 中，这与 [$\tc$ 是点锥](/coxeter-groups/three-geometries#tits-cone-pointed) 矛盾。
 
 另一方面 $I\setminus J$ 中的单反射也都固定 $\omega_t$，并且它们与 $W_J$ 交换，从而整个 $W_I$ 都固定 $v$。特别地对任何 $t\in I$ 都有 $t(v)=v$。这是 $|I|=\dim V-1$ 个独立的线性约束，其解空间是一维的，所以 $v$ 和 $\omega_s$ 共线：存在 $a\in\R$ 使得
 $$v=\sum_{w\in W_J}w(\omega_t) = a\omega_s.$$
-
-两边同时与 $\alpha_s$ 作内积得到
-$$a = \sum_{w\in W_J}(\alpha_s,w(\omega_t))=\sum_{w\in W_J}(w^{-1}(\alpha_s), \omega_t)=\sum_{w\in W_J}(w(\alpha_s), \omega_t).$$
-对任何 $w\in W_J$，$w\alpha_s=\alpha_s+\sum_{i\in I}c_i\alpha_i$ 仍然是正根，$(w(\alpha_s), \omega_t)$ 是它的 $\alpha_t$- 项的系数，是非负的。所以上式右边每个求和项都非负。
-
-我们来选择一个特殊的 $w\in W_J$ 使得它对应的求和项 $(w(\alpha_s), \omega_t)>0$。这样就有 $a>0$，从而 $\omega_s=v/a\in\tcr$。
-
-由于 $\Gamma$ 是连通的，可以在 $J\cup\{s\}$ 中取一条从 $s$ 到 $t$ 的路径
-$$s\sim s_1\sim\cdots\sim s_m=t.$$
-其中每个 $s_i\,(i\geq1)\in I$  且互不相同。考虑 $w=s_m\cdots s_1\in W_J$。不难验证 $w\alpha_s$ 的 $\alpha_t$- 项系数大于 0。
-
+再结合 $\tc$ 是点锥和 $\omega_s\in\tc$ 可得 $a>0$。从而 $\omega_s=v/a\in\tcr$。
 
 [$J$ 是仿射型]{style="color: blue;"}
 

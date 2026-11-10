@@ -1,5 +1,5 @@
 ---
-title: "静电场与 Marden 定理"
+title: "二维静电场与 Marden 定理"
 date: 2021-05-24
 categories: ["可视化复分析"]
 url: "Marden-theorem"
@@ -27,13 +27,15 @@ url: "Marden-theorem"
 $$V(z) =\sum_{i=1}^n\ln|z-a_i|=\ln\prod_{i=1}^n|z-a_i|=\ln|P(z)|.$$
 其中 $P(z)=(z-a_1)(z-a_2)\cdots(z-a_n)$ 是以 $a_1,\ldots,a_n$ 为根的多项式。
 
-此外 $\mathbf{E} = -\nabla V$ 为电势的梯度向量取负。
+此外
+$$\mathbf{E} = \frac{1}{2\pi}\nabla V$$
+为电势的梯度向量。
 
 > **问题**：怎样确定平面上场强为 0 的点呢？
 
-场强为 0 的点也叫做**平衡点**、**鞍点**，因为在这一点处的电荷不受电场的库仑力。
+场强为 0 的点也叫做**平衡点**、**鞍点**，因为在这一点处的单位试探电荷所受合力为 0。
 
-答案有点出人意料：平衡点必然是 $P'(z)$ 的零点，而且这些点都属于 $a_1,\ldots,a_n$ 的凸包！
+答案有点出人意料：平衡点恰好是 $P'(z)$ 的零点，而且这些点都属于 $a_1,\ldots,a_n$ 的凸包！
 
 注意 $V(z)$ 是 $\ln P(z) = \ln |P(z)| + i\arg{P(z)}$ 的实部，由 Cauchy-Riemann 方程不难看出满足 $\nabla V=0$ 的点都是 $(\ln P(z))'=P'(z)/P(z)$ 的零点，所以平衡点都是 $P'(z)$ 的零点。平衡点属于 $\{a_1,\ldots,a_n\}$ 的凸包是根据 [Gauss-Lucas 定理](https://en.wikipedia.org/wiki/Gauss%E2%80%93Lucas_theorem)：任何复多项式 $f$ 的导数的零点都属于 $f$ 的零点构成的凸包！
 
@@ -57,8 +59,8 @@ Marden 定理断言 $P'(z)$ 的两个根正是 Steiner 内切椭圆的两个焦�
 
 Steiner inellipse 和 Marden 定理的证明并不复杂，美国数学月刊上出现过两篇介绍其证明的文章，都非常值得一读：
 
-1. [Triangles, Ellipses, and Cubic Polynomials](https://www.researchgate.net/publication/228698127_Triangles_Ellipses_and_Cubic_Polynomials).
+1. [Triangles, Ellipses, and Cubic Polynomials](https://www.jstor.org/stable/27642581).
 
-2. [An Elementary Proof of Marden's Theorem](https://www.researchgate.net/publication/263136028_An_Elementary_Proof_of_Marden%27s_Theorem).
+2. [An Elementary Proof of Marden's Theorem](https://www.dankalman.net/AUhome/pdffiles/mardenAMM.pdf).
 
 其中第一篇文章采用了复数和仿射变换的途径，第二篇使用了椭圆的光学性质。

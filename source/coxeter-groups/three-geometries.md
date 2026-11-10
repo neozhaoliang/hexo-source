@@ -75,6 +75,20 @@ $$\rho(B)\ge1  \text{ and } \eta\in \tc^\ast.$$
 $$(\eta,\alpha_t) = \sum_{s\in S}z_s(\alpha_s,\alpha_t) = (Gz)_t = (1-\rho(B))z_t \le 0.$$
 而且 $\eta\in\cone{\Delta}$。根据 [前文证明过的结论](/coxeter-groups/tits-cone#dual-cone-dot-neg)，$\eta\in\tc^\ast$。特别地，$\tc^\ast\ne\{0\}$。$\blacksquare$
 
+:::{.corollary #tits-cone-pointed}
+如果 $W$ 是不可约、无限 Coxeter 群，则其 Tits cone 是点锥：
+$$\tc\cap -\tc = \{0\}.$$
+:::
+
+**证明**：设 $x\ne0\in\tc\cap -\tc$，$\eta$ 为 @Pre:dual-cone-non-trivial 所设。
+
+根据 $\tc$ 的定义，存在 $w\in W$ 和 $y\in\barfd$ 使得 $x = wy$。根据
+$$ \langle\eta, y\rangle  = \sum_{s\in S}z_s \langle \alpha_s, y\rangle.$$
+由于 $y\ne 0\in\barfd$，所以右边每一个 $\langle\alpha_s,y\rangle\ge0$，且至少有一个 $s$ 使得 $\langle\alpha_s, y\rangle>0$。再结合所有 $z_s>0$，即得 $\langle\eta,y\rangle>0$。从而
+$$\langle w\eta,x\rangle =  \langle\eta, w^{-1}x\rangle = \langle\eta, y\rangle  > 0.$$
+另一方面 $\tc^\ast$ 也是 $W$-不变的，因此 $w\eta\in\tc^\ast$，并且根据假设 $-x\in\tc$，所以
+$$\langle w\eta, x\rangle  = -\langle w\eta, -x\rangle \le 0.$$
+矛盾！$\blacksquare$
 
 # 仿射
 
@@ -110,7 +124,13 @@ $$\tc^\ast=\R_{\geq0}\delta.$$
 $$\cl{\tc}=(\tc^\ast)^\ast=\{\delta\ge0\}.$$
 由于凸集与其闭包具有相同的内部，故
 $$\{\delta>0\}=(\cl{\tc})^\circ = \tc^\circ\subseteq\tc.$$
-即得
+若 $x\in\{\delta=0\}\cap\tc$，取 $w\in W$ 使得 $y=wx\in\barfd$。由于 $w\delta=\delta$，所以 $\langle\delta,x\rangle=\langle \delta, y\rangle$。设
+$$\delta = \sum_{s\in S} z_s\alpha_s,\quad z_s>0.$$
+于是
+$$0=\langle\delta,x\rangle = \langle \delta, y\rangle = \sum_{s\in S}z_s\langle \alpha_s, y\rangle.$$
+所以每一项 $\langle \alpha_s, y\rangle=0$。而 $\Delta$ 是 $V$ 的一组基，因此 $y=0$，从而 $x=0$。
+
+于是 $\{\delta=0\}$ 中除了原点以外都不属于 $\tc$，因此
 $$\tc=\{0\}\cup\{\delta>0\}.$$
 $\blacksquare$
 

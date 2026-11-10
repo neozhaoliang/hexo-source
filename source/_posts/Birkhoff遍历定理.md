@@ -14,20 +14,20 @@ url: "Birkhoff-ergodic-theorem"
 
 我念研究生时的高等概率论课用的是 Durrett 的教材 "Probability: Theory and Examples"。这本书的好处我就不再介绍了，院长陈大岳老师在世图影印版的前言中已经夸了一遍。我个人的体会是，Durrett 的书在讲解证明的时候非常简练，很少写为什么要这样证，我有时候读了半天也没搞明白思路。Birkhoff 遍历定理算是其中一个，于是我重新整理了一下书中的证明，作此文留念。
 
-Birkhoff 遍历定理最初由 Birkhoff 本人在 1931 年发表，原文长达 50 页。随后在 1939 年 K.Yosida （吉田耕作） 和 S.Kakutani （角谷） 利用极大遍历定理给出了一个 10 页的简洁证明，不过他们关于极大遍历定理的证明还是啰嗦了点，后来 Garsia 给出了极大遍历定理的一个仅有寥寥数行的惊人证明，这也是当前大多数教材采用的途径，本文就来介绍这一证明。
+Birkhoff 遍历定理最初由 Birkhoff 在 1931 年发表。随后在 1939 年 K.Yosida （吉田耕作） 和 S.Kakutani （角谷静夫） 利用极大遍历定理给出了一个 4 页的简洁证明，不过他们关于极大遍历定理的证明还是啰嗦了点，后来 Garsia 给出了极大遍历定理的一个仅有寥寥数行的惊人证明。如今许多教材采用的，正是这条通过极大遍历定理证明 Birkhoff 定理的路线。
 
 <!-- more -->
 
 # 准备工作
 
 
-给定一个概率空间 $(\Omega,\mathcal{F},\mu)$，我们称两个可测集 $A,B\in F$ 几乎处处相等，是指它们的示性函数 $\ind_A,\ind_B$ 几乎处处相等，记作 $A\aeq B$。等价的说法是 $A,B$ 只差一个零测集，或者再换一个说法，差集 $A\Delta B$ 是零测集。
+给定一个概率空间 $(\Omega,\mathcal{F},\mu)$，我们称两个可测集 $A,B\in F$ 几乎处处相等，是指它们的示性函数 $\ind_A,\ind_B$ 几乎处处相等，记作 $A\aeq B$。等价的说法是 $A,B$ 只差一个零测集，或者再换一个说法，对称差 $A\Delta B$ 是零测集。
 
 设 $T:\Omega\rightarrow \Omega$ 是一个可测变换，即对任何 $E\in\F$ 有 $T^{-1}E\in\F$。
 
 ::: {.definition #def-1}
 如果可测集 $E$ 满足 $T^{-1}E\aeq E$，就称 $E$ 是一个 $T$- 不变集合。不难验证所有的 $T$- 不变集合
-$$\I=\{E\in F\mid T^{-1}E\aeq E\}$$
+$$\I=\{E\in \F\mid T^{-1}E\aeq E\}$$
 构成 $\F$ 的一个子 $\sigma$- 代数。
 :::
 
@@ -60,7 +60,12 @@ $$X\circ T=X\quad \text{a.e.}$$
 
 **证明**：
 
-$\Rightarrow$：如果 $X$ 关于 $\I$ 可测，则对任何 Borel 集 $B\in\B(\R^1)$ 有 $X^{-1}B\in\I$，即 $T^{-1}(X^{-1}B)\aeq X^{-1}B$，这说明 $\{X\circ T\in B\}\aeq \{X\in B\}$。特别地取 $B=(-\infty, t)$ 我们得到 $\{X\circ T<t\}\aeq \{X<t\}$。我们来证明如果 $\xi,\,\eta$ 是两个可测函数且对任何实数 $t$ 有 $\{\xi<t\}\aeq \{\eta<t\}$，则 $\xi=\eta,\,\mathrm{a.e.}$。然后对 $\xi=X\circ T,\,\eta=T$ 应用此结论即可。若不然，不妨设 $\{\xi>\eta\}$ 具有正测度，则存在有理数 $c$ 使得集合 $\{\xi>c>\eta\}$ 具有正测度，这个集合在 $\{\eta<c\}$ 中，但是不在 $\{\xi<c\}$ 中，这与 $\{\eta<c\}$ 和 $\{\xi<c\}$ 只差一个零测集矛盾。
+$\Rightarrow$：如果 $X$ 关于 $\I$ 可测，则对每个 $q\in\mathbb{Q}$，
+$$\{X\circ T < q\} = T^{-1}\{X<q\}\aeq \{X<q\}.$$
+由于 $\mathbb{Q}$ 可数，可以删掉一个零测集，使得对所有有理数 $q$ 都有
+$$\ind_{\{X\circ T<q\}} = \ind_{\{X<q\}}.$$
+因此
+$$X\circ T  = X \quad\text{a.e.}$$
 
 $\Leftarrow$：如果 $X\circ T=X$ 几乎处处成立，则对任何 $B\in\B(\R^1)$ 有 $X^{-1}B\aeq T^{-1}X^{-1}B$，这说明 $X^{-1}B\in\I$，即 $X$ 关于 $\I$ 可测。
 
@@ -74,8 +79,27 @@ $$S_n(\omega)= \sum_{k=0}^{n-1} f(T^k(\omega)).$$
 **Birkhoff 遍历定理** \
 
 设 $T$ 是概率空间 $(\Omega,\F,\mu)$ 上的保测变换，则对任何 $f\in L^1(\Omega)$ 有
-$$\lim_{n\to\infty}\frac{S_n}{n}\rightarrow \mathbb{E}[f\,|\,\I]\quad\text{a.e.}$$
+$$\lim_{n\to\infty}\frac{S_n}{n}=\mathbb{E}[f\,|\,\I]\quad\text{a.e.}$$
 :::
+
+Birkhoff 说的是沿着单个轨道的“时间平均”，几乎总是趋近于“空间平均”。
+
+我们来直观上解释一下 Birkhoff 遍历定理为什么应该成立。
+
+对轨道取时间平均以后，有限的时间平移已经不再重要，所以
+
+$$\frac1n\sum_{k=0}^{n-1}f(T^{k+1}\omega)-\frac1n\sum_{k=0}^{n-1}f(T^k\omega)
+=\frac{f(T^n\omega)-f(\omega)}n\xrightarrow{n\to\infty}0.$$
+
+因此，如果平均值存在，它理应在 $T$ 的作用下不变，所以极限应当是一个 $\mathcal I$-可测函数。
+
+另一方面，对任意不变集合 $A\in\mathcal I$，保测性意味着轨道平均不会改变 $f$ 在 $A$ 上的总积分：
+
+$$\int_A\frac1n\sum_{k=0}^{n-1}f\circ T^k\,\mathrm{d}\mu=\int_A f\,\mathrm{d}\mu.$$
+所以极限 $f^\ast$ 应满足
+$$\int_A f^\ast\,\mathrm{d}\mu=\int_A f\,\mathrm{d}\mu,\quad(A\in\mathcal I).$$
+$\mathcal I$-可测加上这个积分刻画，恰好说明
+$$f^\ast=\mathbb E[f\mid\mathcal I].$$
 
 证明 Birkhoff 遍历定理定理的关键是证明如下的极大遍历定理：（极大遍历定理这个名字来源于分析中的 Hardy-Littlewood 极大函数，这一类的不等式统称为极大不等式）
 

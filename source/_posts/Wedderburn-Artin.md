@@ -40,7 +40,7 @@ Wedderburn-Artin 定理的过程比较长，不过在头脑中事先明确这条
 $$I_1\supseteq I_2\supseteq \cdots \supseteq I_n\supseteq\cdots$$
 都必然存在正整数 $N$ 使得 $I_N=I_{N+1}=\cdots$。左 Artinian 环的另一种等价刻画是，任何由 $R$ 的左理想组成的非空集合必有极小元。
 
-+ 如果一个左 $R-$ 模 $M$ 除了 $(0)$ 和自身以外没有其它非平凡的子模，就称 $M$ 是**不可约**的。如果左理想 $I\subseteq R$ 作为左 $R-$ 模是不可约的，就称 $I$ 是不可约左理想。非零的不可约左理想叫作**极小左理想**。
++ 如果一个左 $R$-模 $M$ 除了 $(0)$ 和自身以外没有其它非平凡的子模，就称 $M$ 是**不可约**的。如果左理想 $I\subseteq R$ 作为左 $R$-模是不可约的，就称 $I$ 是不可约左理想。非零的不可约左理想叫作**极小左理想**。
 
 # 定义环 $R$ 的根 $\rad{R}$
 
@@ -78,7 +78,7 @@ $R$ 的所有幂零左理想的和记作 $\rad{R}$。
 记 $\{I_\alpha\}$ 是 $R$ 的全体幂零左理想组成的集合，则 $\rad{R}$ 中的元素都是 $\{I_{\alpha}\}$ 中元素的有限线性组合：
 $$x = x_{\alpha_1}+x_{\alpha_2}+\cdots+x_{\alpha_k},\quad x_{\alpha_i}\in I_{\alpha_i}.$$
 
-1. 如果 $\rad{R}$ 不是幂零的，那么根据 @Pre:idempotent 它包含一个幂等元 $e$，于是 $e$ 可以表示为有限多个幂零元的和，从而也是幂零的，矛盾！
+1. 如果 $\rad{R}$ 不是幂零的，那么根据 @Pre:idempotent 它包含一个幂等元 $e$，按照理想和的定义，存在有限多个幂零左理想 $I_1,\ldots,I_k$ 使得 $e\in I_1+\cdots+I_k$。而有限多个幂零左理想的和仍然幂零，所以 $e$ 是幂零元，矛盾！
 2. $\rad{R}\cdot R$ 是一个双边理想，而且它是幂零的：
 $$(\rad{R}\cdot R)^i=\rad{R}\cdot (R\cdot \rad{R})^{i-1}\cdot R\subseteq \rad{R}^i\cdot R.$$
 特别它是一个幂零左理想，于是 $\rad{R}\cdot R\subseteq \rad{R}$，从而 $\rad{R}$ 是双边理想。
@@ -98,9 +98,16 @@ $$(\rad{R}\cdot R)^i=\rad{R}\cdot (R\cdot \rad{R})^{i-1}\cdot R\subseteq \rad{R}
 $$x= ax = a^2x = \cdots.$$
 所以 $a$ 不可能是幂零的，并且 $(a^2-a)x=0$。我们断言 $a^2-a$ 是幂零的。为此进一步考虑包含在 $I$ 内的左理想
 $$N = \{ u\in I\ |\ ux = 0\}.$$
-于是 $Nx=0$，但 $Ix\ne0$，所以 $N$ 真包含于 $I$ 内，所以 $N$ 是幂零的，从而其每个元素都是幂零的，特别地 $a^2-a\in N$ 是幂零的。我们断言存在一个多项式 $p$ 使得 $u=p(a)$ 是一个幂等元。为此假设 $(a^2-a)^k=0$，展开以后可得存在多项式 $q$ 使得 $a^k=a^{k+1}q(a)$，从而 （反复将等式右边的 $a^k$ 替换为 $a^{k+1}q(a)$）
-$$a^k=a^kaq(a)=a^{k+2}q^2(a)=a^{k+3}q^3(a)=\cdots=a^{2k}q^{k}(a).$$
-令 $e=a^kq^k(a)$，则 $a^k=a^ke$, 由于 $a$ 不是幂零的所以 $e\ne0$。在 $a^k=a^ke$ 两边同乘以 $q^k(a)$ 得到 $a^kq^k(a)=a^{k}q^{k}(a)e$，即 $e=e^2$，从而 $e$ 是幂等元，这就证明了结论。$\blacksquare$
+于是 $Nx=0$，但 $Ix\ne0$，所以 $N$ 真包含于 $I$ 内，所以 $N$ 是幂零的，从而其每个元素都是幂零的，特别地 $a^2-a\in N$ 是幂零的。我们断言存在一个多项式 $p$ 使得 $e=p(a)$ 是一个幂等元。为此假设 $(a^2-a)^k=0$。由于多项式 $t^k$ 和 $(t-1)^k$ 互素，由中国剩余定理，存在整系数多项式 $p(t)$ 使得
+$$p(t)\equiv 0 \pmod{t^k},\quad p(t)\equiv 1 \pmod{(t-1)^k}.$$
+令 $e=p(a)$，由于 $p(t)^2 - p(t)$ 同时被 $t^k$ 和 $(t-1)^k$ 整除，所以它被 $t^k(t-1)^k$ 整除。于是 $e^2-e=0$。即 $e$ 是幂等元。
+
+又因为 $ax=x$，故 $(a-1)x=0$。由
+$$p(t)\equiv 1 \pmod{(t-1)^k}$$
+可得
+$$ex = p(a)x =x \ne0.$$
+因此 $e\ne0$。
+$\blacksquare$
 
 整理上述讨论，我们给出半单性的定义：
 
@@ -137,7 +144,7 @@ $$a^k=a^kaq(a)=a^{k+2}q^2(a)=a^{k+3}q^3(a)=\cdots=a^{2k}q^{k}(a).$$
 设 $R$ 是半单环，$L\subset I$ 都是 $R$ 的左理想并且 $L$ 还是极小左理想，则存在 $R$ 的左理想 $J$ 满足 $I=L\oplus J$。
 :::
 
-**证明**： 根据 @Pre:L-proj，设幂等元 $e\in L$ 满足 $I=Le$。考虑 $J=I(1-e)$，这也是一个包含在 $I$ 中的左理想。显然 $I=Ie\oplus I(1-e)=L\oplus J$。$\blacksquare$
+**证明**： 根据 @Pre:L-proj，设幂等元 $e\in L$ 满足 $Ie=L$。令 $J=I(1-e)$，这也是一个包含在 $I$ 中的左理想。显然 $I=Ie\oplus I(1-e)=L\oplus J$。$\blacksquare$
 
 ::: {.theorem #decompose-minimal}
 半单环 $R$ 一定可以分解为有限个极小左理想的直和 $R=L_1\oplus\cdots\oplus L_n$。
@@ -150,33 +157,26 @@ $\blacksquare$
 我们接下来要把 $R=\oplus_{i=1}^nL_i$ 中所有同构于某个 $L_i$ 的极小左理想合起来，形成一个单环。这类似于在整数的素因子分解中把相同的素数的乘积合起来得到单一素因子的幂。
 
 :::{.definition}
-如果两个极小左理想 $L,L'$ 作为左 $R-$ 模是同构的，就称它们是同构的，记作 $L\cong L'$。
+如果两个极小左理想 $L,L'$ 作为左 $R$-模是同构的，就称它们是同构的，记作 $L\cong L'$。
 :::
 
 我们先来说明极小左理想具有某种「正交性」：
 
 ::: {.lemma #two-left-ideals}
-两个极小左理想 $L\cong L'$ 当且仅当 $L'L\ne0$。特别地这个同构可以由右乘一个元素 $a\in L$ 给出：$L'=La$。
+两个极小左理想 $L\cong L'$ 当且仅当 $LL'\ne0$。而且当它们同构时，存在 $a\in L'$ 使得 $L'=La$。同构由右乘 $a$ 给出。
 :::
 
-**证明**：由于 $L'L\subset L$，它只能是 $(0)$ 或者 $L$，所以陈述 $L'L\ne0$ 等价于 $L'L=L$。于是我们只要证明以下三点是等价的即可：
+**证明**：若 $\varphi:L\to L'$ 是同构。取 $L$ 中的幂等元 $e$。因为 $x=xe$，所以
+$$\varphi(x) = \varphi(xe) = x\varphi(e).$$
+令 $a=\varphi(e)\in L'$，便有
+$$\varphi(x)  = xa,\quad L'=La.$$
+于是 $LL'\ne 0$。
 
-::: {.simple}
-1. $L\cong L'$。
-2. 存在 $a\in L$ 使得 $L=L'a$。
-3. $L'L = L$。
-:::
+反之，若 $LL'\ne0$，则存在 $a\in L'$ 使得 $La\ne 0$。映射
+$$L\to L',\quad x\to xa$$
+是两个极小左理想之间的非零 $R$-模同态，从而必为同构。
 
-$1\Rightarrow 2$：
-设 $\varphi: L\to L'$ 是一个左 $R-$ 模同构，利用 @Pre:L-proj 的结论，设 $e\in L$ 是幂等元，则对任何 $x\in L$ 都有 $x=xe$，所以
-$$\varphi(x)=\varphi(xe)=x\varphi(e),\quad x\in L.$$
-即同构 $\varphi$ 由右乘 $a=\varphi(e)$ 给出。
-
-$2\Rightarrow 3$：
-注意到 $L'L\subset L$ 和 $L'L\supset L'a=L$ 即可。
-
-$3\Rightarrow 1$：
-若 $L'L=L$，则存在 $a\in L$ 使得 $L'a\ne0$，而 $(0)\ne L'a\subset L$，所以 $L'a=L$，于是 $y\to ya$ 给出了从 $L'$ 到 $L$ 的一个左 $R-$ 模同构。$\blacksquare$
+$\blacksquare$
 
 :::{.corollary #left-ideal}
 设 $R=\oplus_{i=1}^n L_i$ 是上面所述的将 $R$ 分解极小左理想的直和，则 $R$ 的任何极小左理想必然同构于某个 $L_i$。
@@ -184,73 +184,40 @@ $3\Rightarrow 1$：
 
 **证明**：对任何极小左理想 $L$ 有 $L=\oplus_{i=1}^nLL_i$，所以必然存在某个 $i$ 使得 $LL_i\ne0$，从而根据 @Pre:two-left-ideals 有 $L\cong L_i$。$\blacksquare$
 
-对 $R$ 的任一极小左理想 $L$，记 $B_L$ 为 $R$ 的所有同构于 $L$ 的极小左理想的和。我们来分析 $B_L$ 具有哪些性质。
-
-:::{.lemma #Bi-orth}
-$B_LB_{L'}\ne 0$ 当且仅当 $L\cong L'$。
-:::
-**证明**：由 @Pre:two-left-ideals 这是显然的。$\blacksquare$
-
-:::{.lemma}
-$B_L$ 是双边理想。
+:::{.proposition}
+设 $R=\oplus_{i=1}^n L_i$ 是半单左 Artinian 环的极小左理想分解。按照同构关系，将 $L_i$ 分为若干等价类。对每个等价类 $C_\alpha$，令
+$$B_\alpha = \bigoplus_{i\in C_\alpha}L_i.$$
+则
+$$R = B_1\oplus\cdots\oplus B_m.$$
+每个 $B_\alpha$ 都是有单位元的双边理想，都是单环，并且
+$$B_\alpha B_\beta=0,\quad (\alpha\ne\beta).$$
 :::
 
-**证明**：记 $R = \oplus_{i=1}^nL_i$ 为极小左理想的直和，于是 $B_LR=\oplus_{i=1}^nB_LL_i$。右边每个 $B_LL_i$ 要么是 $(0)$ ($L_i\ncong L$)，要么等于 $L_i$ ($L_i\cong L$) 从而属于 $B_L$，所以 $B_LR\subset B_L$，即 $B_L$ 是双边理想。$\blacksquare$
+**证明**：根据 @Pre:two-left-ideals，
+$$L_iL_j\ne 0 \Longleftrightarrow L_i\cong L_j.$$
+并且只要乘积非零就有 $L_iL_j = L_j$。因此对 $\alpha\ne\beta$ 有 $B_\alpha B_\beta=0$，并且
+$$B_\alpha R =\sum_{\beta}B_\alpha B_\beta = B_\alpha^2\subseteq B_\alpha.$$
+所以 $B_\alpha$ 是 $R$ 的双边理想。
 
-为简便以下记 $B_i = B_{L_i}$。
+又因为 $R=\oplus_{\alpha=1}^m B_\alpha$，可以将 $R$ 的单位元唯一写成
+$$1 = e_1 +\cdots+ e_m,\quad e_\alpha\in B_\alpha.$$
+对 $x\in B_\alpha$，利用不同的 $B_\alpha$ 之间乘积为 0，可得
+$$x = x1 = xe_\alpha,\quad x = 1x = e_\alpha x.$$
+所以 $e_\alpha$ 是 $B_\alpha$ 的单位元。
 
-:::{.lemma}
-$B_L$ 也有乘法单位元 （与 $R$ 的单位元未必相同）。
-:::
+最后，如果 $I\ne (0)$ 是 $B$ 的双边理想，则对任何 $r\in R$，
+$$rI = r(e_\alpha I) = (re_\alpha)I\subseteq BI\subseteq I.$$ 
+即 $I$ 也是 $R$ 的双边理想。于是 $I$ 包含 $R$ 的某个极小左理想 $L$。由于 $L\subseteq B_\alpha$，$Le_\alpha=L$，这说明对某个 $i\in \alpha$ 有 $LL_i\ne0$，从而 $L\cong L_i$，即 $L$ 必然属于类型 $\alpha$。对任何与 $L$ 同构的极小左理想 $K$，存在 $a\in R$ 使得
+$$K = La.$$
+由于 $I$ 也是右理想，$La\subseteq I$，所以 $K\subseteq I$。于是 $I$ 包含组成 $B_\alpha$ 的全部极小左理想，从而 $I=B_\alpha$。于是 $B_\alpha$ 是单环。
 
-**证明**：不妨设在 $R = \oplus_{i=1}^nL_i$ 中，$\{L_1,\ldots, L_m\}$ 是互不同构的，$\{L_{m+1},\ldots, L_n\}$ 中的任何一个都与 $\{L_1,\ldots, L_m\}$ 中的某一个同构，则 $R=B_1+\cdots+B_m$。于是环 $R$ 的单位元可以表示为
-$$1 = e_1+\cdots + e_m,\quad e_i\in B_i.$$
-对任何 $x\in B_i$，利用 $i\ne j$ 时 $B_iB_j=0$ 有
-$$x=1\cdot x = e_1x+\cdots+e_mx = e_ix.
-$$
-同理也有 $x=xe_i$。从而 $e_i$ 是 $B_i$ 的乘法单位元。
-
-根据 @Pre:left-ideal 任何 $B_L$ 必然等于 $\{B_1,\ldots,B_m\}$ 之一，所以也是有单位元的。$\blacksquare$
-
-:::{.lemma}
-$B_L$ 也满足左理想的 DCC 降链条件。
-:::
-
-**证明**：只要说明 $B_{L}$ 的左理想 $I$ 也是 $R$ 的左理想即可：由于 $e$ 是 $B_{L}$ 的乘法单位元所以 $I=eI$，于是 $RI=ReI\subset B_{L}I\subset I$。$\blacksquare$
-
-与这个引理的证明类似，我们可以得出 $B_L$ 的右理想 $I$ 也是 $R$ 的右理想。特别地 $B_L$ 的双边理想也是 $R$ 的双边理想。
-
-:::{.lemma}
-$B_L$ 除了 (0) 和自身外不含其它双边理想。
-:::
-
-**证明**：设 $D$ 是 $B_L$ 的非零双边理想，则 $D$ 也是 $R$ 的双边理想，从而其包含 $R$ 的某个极小左理想 $L_1$，即$$L_1\subset D \subset B_L.$$由于 $L_1B_L\supset L_1^2\ne0$ 所以 $L_1\cong L$。
-
-由于对任意的 $a\in R$ 都有 $L_1a\subset D$，根据 @Pre:two-left-ideals，这些 $L_1a$ 跑遍所有与 $L_1$ 同构的极小左理想，从而 $B_L\subset D$，于是 $B_L=D$，即 $B_L$ 不含非平凡的双边理想。$\blacksquare$
-
-:::{.lemma}
-$R = B_1\oplus\cdots\oplus B_m$。
-:::
-
-**证明**：设 $x_i\in B_i$ 满足 $x_1+\cdots+x_m=0$，两边同时乘以 $B_i$ 的单位元 $e_i$ 并利用 @Pre:Bi-orth 可得 $x_i=0$。$\blacksquare$
-
-:::{.lemma}
-$R$ 的任何双边理想 $I$ 都可以表示为若干 $B_i$ 的直和。
-:::
-
-**证明**：由 $R=\oplus_{i=1}^mB_i$ 有 $I=\oplus_{i=1}^m IB_i$。每个 $IB_i$ 都是 $B_i$ 中的双边理想，而我们已经证明了 $B_i$ 没有非平凡的双边理想，所以每个 $IB_i$ 要么等于 $B_i$，要么等于 $(0)$，从而 $I$ 是一些 $B_i$ 的直和。$\blacksquare$
-
-:::{.definition}
-如果左 Artinian 环 $R$ 除了 $(0)$ 和自身外不含有其它的双边理想，就称 $R$ 是**单环**。
-:::
-
-显然单环的根都是 $(0)$，所以也是半单的。
+$\blacksquare$
 
 :::{.proposition}
-设 $R$ 是单环，则在同构意义下只有一种不可约左 $R-$ 模，即 $R$ 的某个极小左理想。
+设 $R$ 是单环，则在同构意义下只有一种不可约左 $R$-模，即 $R$ 的某个极小左理想。
 :::
 
-**证明**：显然 $R$ 的所有极小左理想都是互相同构的。设 $M$ 是任一不可约左 $R-$ 模，则 $R$ 的某个极小左理想 $L$ 满足 $LM\ne 0$，从而存在 $m\in M$ 满足 $Lm\ne 0$，从而 $Lm=M$。$\phi\colon\ x\mapsto xm$ 给出了 $L$ 到 $M$ 的 $R-$ 模同构。$\blacksquare$
+**证明**：显然 $R$ 的所有极小左理想都是互相同构的。设 $M$ 是任一不可约左 $R$-模，则 $R$ 的某个极小左理想 $L$ 满足 $LM\ne 0$，从而存在 $m\in M$ 满足 $Lm\ne 0$，从而 $Lm=M$。$\phi\colon\ x\mapsto xm$ 给出了 $L$ 到 $M$ 的 $R$-模同构。$\blacksquare$
 
 至此我们已经把半单环 $R$ 分解为了单环的直和：
 $$R = B_1\oplus\cdots\oplus B_m.$$
@@ -283,17 +250,19 @@ $${\rm Mat}_n(D)={\rm Mat}_n(D)e_{11}\oplus\cdots {\rm Mat}_n(D)e_{nn}.$$
 
 大多数文献上对这一步的处理方式都是证明单环 $A$ 和它的不可约模满足所谓的双重中心化子性质。我们先介绍大致的思路：
 
-设 $M$ 是一个左 $A-$ 模，则 $A$ 在 $M$ 上的左乘给出了 $A\to {\rm End}(M)$ 的一个环同态，记 $A$ 在 ${\rm End}(M)$ 中的同态像为 $A_L$。由于 $A$ 是单环所以 $A\cong A_L$。
+设 $M$ 是一个左 $A$-模，则 $A$ 在 $M$ 上的左乘给出了 $A\to {\rm End}(M)$ 的一个环同态，记 $A$ 在 ${\rm End}(M)$ 中的同态像为 $A_L$。由于 $A$ 是单环所以 $A\cong A_L$。
 
-记 $D={\rm Hom}_A(M,M)$ 为 $M$ 的 $A-$ 模自同态。$D$ 正是 $A_L$ 在 ${\rm End}(M)$ 中的中心化子：
+记 $D={\rm Hom}_A(M,M)$ 为 $M$ 的 $A$-模自同态。$D$ 正是 $A_L$ 在 ${\rm End}(M)$ 中的中心化子：
 $$(am)d = a(md),\quad a\in A_L,\,m\in M,\,d\in D.$$
-值得注意的是，我们把 $A_L$ 的作用写在左边（这就是为什么用了 $L$ 作为下标），$D$ 在 $M$ 上的作用写在右边：对任何 $d\in D$，$d$ 在 $M$ 上的作用为 $m\to md$。把 $D$ 的作用写在右边有两个好处：一是可以避免后面在矩阵中使用讨厌的反环记号 [^4]，二是这样一来 $A$ 和 $D$ 交换就等价于说 $M$ 是一个 $(A, D)-$ 双模。
+值得注意的是，我们把 $A_L$ 的作用写在左边（这就是为什么用了 $L$ 作为下标），$D$ 在 $M$ 上的作用写在右边：对任何 $d\in D$，$d$ 在 $M$ 上的作用为 $m\to md$。并按从左到右的顺序复合。也就是说，
+$$m(d_1d_2) = (md_1)d_2.$$
+把 $D$ 的作用写在右边有两个好处：一是可以避免后面在矩阵中使用讨厌的反环记号 [^4]，二是这样一来 $A$ 和 $D$ 交换就等价于说 $M$ 是一个 $(A, D)-$ 双模。
 
 进一步记 $E={\rm Hom}_D(M,M)$ 为 $D$ 在 ${\rm End}(M)$ 中的中心化子，$E$ 在 $M$ 上的作用写在左边。即 $E$ 由所有满足
 $$(fm)d = f(md),\quad f\in {\rm End}(M),\,m\in M,\,d\in D.$$
 的自同态 $f$ 组成。显然 $E$ 是由 $A_L$ 在 ${\rm End}(M)$ 中连续取两次中心化子得到的，且 $A_L\subseteq E$。特别地，如果 $A_L=E$ 我们就称 $(A,M)$ 具有**双重中心化子性质**。
 
-设 $M$ 是 $A$ 的一个极小左理想，从而 $M$ 也是不可约左 $A-$ 模。我们希望证明 $(A,M)$ 具有双重中心化子性质。这时 $D={\rm Hom}_A(M,M)$ 是除环，$M$ 作为右 $D-$ 模是除环 $D$ 上的右向量空间。若 $(A,M)$ 具有双重中心化子性质则 $A\cong A_L\cong {\rm Hom}_D(M,M)$，即 $A$ 同构于除环 $D$ 上的右向量空间 $M$ 上的所有 $D-$ 线性变换构成的环。特别地如果维数 $\dim_D  M=n<\infty$，则 $A\cong {\rm Mat}_n(D)$，这就证明了 Wedderburn-Artin 定理。
+设 $M$ 是 $A$ 的一个极小左理想，从而 $M$ 也是不可约左 $A$-模。我们希望证明 $(A,M)$ 具有双重中心化子性质。这时 $D={\rm Hom}_A(M,M)$ 是除环，$M$ 作为右 $D$-模是除环 $D$ 上的右向量空间。若 $(A,M)$ 具有双重中心化子性质则 $A\cong A_L\cong {\rm Hom}_D(M,M)$，即 $A$ 同构于除环 $D$ 上的右向量空间 $M$ 上的所有 $D$-线性变换构成的环。特别地如果维数 $\dim_D  M=n<\infty$，则 $A\cong {\rm Mat}_n(D)$，这就证明了 Wedderburn-Artin 定理。
 
 于是我们的思路就是先证明 $(A, M)$ 具有双重中心化子性质，再证明 $\dim_D M<\infty$。
 
@@ -302,10 +271,10 @@ $$(fm)d = f(md),\quad f\in {\rm End}(M),\,m\in M,\,d\in D.$$
 当 $A$ 是单环时，左正则模 $_AA$ 同构于 $A$ 的某个极小左理想 $L$ 的若干重直和：$_AA\cong\oplus_{i=1}^nL$，所以我们只要证明这样的结论就好了：
 
 :::{.lemma #A-M}
-设左 $A-$ 模 $V,M$ 满足 $V=\oplus_{i=1}^n M$。若 $(A, V)$ 具有双重中心化子性质，则 $(A, M)$ 也具有双重中心化子性质。
+设左 $A$-模 $V,M$ 满足 $V=\oplus_{i=1}^n M$。若 $(A, V)$ 具有双重中心化子性质，则 $(A, M)$ 也具有双重中心化子性质。
 :::
 
-注意这个引理中 $A$ 可以是任意的环，不仅限于单环；$M$ 也是任意的左 $A-$ 模，不仅限于不可约模。
+注意这个引理中 $A$ 可以是任意的环，不仅限于单环；$M$ 也是任意的左 $A$-模，不仅限于不可约模。
 
 **证明**：对任何 $f\in E={\rm Hom}_D(M, M)$，将其提升为 $V$ 的一个自同态
 $$f^\ast: (m_1,m_2,\ldots, m_n)\to (f(m_1), f(m_2), \ldots, f(m_n)).$$
@@ -314,19 +283,13 @@ $$ f^\ast(m_1,m_2,\ldots, m_n) =  (am_1,am_2,\ldots,am_n).$$
 只看第一个分量即得对任何 $m\in M$ 有 $f(m)=am$，这就证明了结论。
 
 为此我们只要注意到 [^5] （一个简单的练习，细节见脚注）
-$$D^\ast={\rm Hom}_A(\oplus_{i=1}^nM, \oplus_{i=1}^nM)\cong {\rm Mat}_n({\rm Hom}_A(M, M)) = {\rm Mat}_n(D).$$
-换言之任何 $\varphi\in D^\ast$ 都形如 $\varphi=(d_{ij})_{1\leq i,j\leq n}$，其中 $d_{ij}\in D={\rm Hom}_A(M,M)$，所以验证 $f^\ast\in{\rm Hom}_{D^\ast}(V, V)$ 变成了验证一串矩阵等式：
-$$\begin{align*}
-(f^\ast(m_1,\ldots,m_n))\varphi&=(f(m_1),\ldots,f(m_n))\varphi\\&=(f(m_1),\ldots,f(m_n))\begin{pmatrix}d_{11}&\cdots& d_{1n}\\\vdots&\ddots&\vdots\\d_{n1}&\cdots&d_{nn}\end{pmatrix}\\&=\left(\sum_{i=1}^nf(m_i)d_{i1},\ldots,\sum_{i=1}^nf(m_i)d_{in}\right)\\&=\left(f(\sum_{i=1}^nm_id_{i1}),\ldots,f(\sum_{i=1}^nm_id_{in})\right)\\&=f^\ast\left(\sum_{i=1}^nm_id_{i1},\ldots,\sum_{i=1}^nm_id_{in}\right)\\&=f^\ast((m_1,\ldots,m_n)\varphi)
-\end{align*}
-$$
-
-即 $f^\ast \in {\rm Hom}_{D^\ast}(V, V)$，@Pre:A-M 得证。$\blacksquare$
+$$D^\ast={\rm Hom}_A(V,V)\cong {\rm Mat}_n(D).$$
+换言之任何 $\varphi\in D^\ast$ 都形如 $\varphi=(d_{ij})_{1\leq i,j\leq n}$，其中 $d_{ij}\in D$。由于 $f$ 与 $D$ 交换，所以坐标逐项作用的 $f^\ast$ 与 $D^\ast\cong{\rm Mat}_n(D)$ 交换，因此 $f^\ast \in {\rm Hom}_{D^\ast}(V, V)$，@Pre:A-M 得证。$\blacksquare$
 
 这样我们就证明了单环具有双重中心化子性质。我把结论明确写下来：
 
 :::{.proposition #double-centralizer}
-设 $A$ 是单环，$M$ 是不可约左 $A-$ 模。将除环 $D={\rm Hom}_A(M,M)$ 的作用写在 $M$ 右边，则 $A\cong {\rm Hom}_D(M,M)$。特别地 ${\rm Hom}_D(M,M)$ 也是单环。
+设 $A$ 是单环，$M$ 是不可约左 $A$-模。将除环 $D={\rm Hom}_A(M,M)$ 的作用写在 $M$ 右边，则 $A\cong {\rm Hom}_D(M,M)$。特别地 ${\rm Hom}_D(M,M)$ 也是单环。
 :::
 
 我们还需要证明 $\dim_D M<\infty$。由于我们在 @Pre:double-centralizer 中证明了 ${\rm Hom}_D(M,M)$ 是单环，所以 $\dim_D M<\infty$ 的结论立刻可以由下面的命题得出：
@@ -342,16 +305,16 @@ $$I = \{ f\in {\rm Hom}_D(M,M) \mid \dim_D  {\rm im}(f) <\infty\}.$$
 1. 由于 $\dim_D M=\infty$，所以恒等映射不包含在 $I$ 中，所以 $I\ne {\rm Hom}_D(M,M)$。
 2. 由于 ${\rm im}(f_1+f_2)\subset {\rm im}(f_1)+{\rm im}(f_2)$，所以 $I$ 对加法是封闭的。
 3. 设 $f\in I,\,g\in {\rm Hom}_D(M,M)$，则不难验证 ${\rm im}(fg)$ 和 ${\rm im}(gf)$ 都是有限维的。
-4. $I\ne(0)$。为此只要取 $M$ 的一组 $D-$ 基 $\{e_\alpha\}$，并固定某个基元素 $e_\beta$，规定
+4. $I\ne(0)$。为此只要取 $M$ 的一组 $D$-基 $\{e_\alpha\}$，并固定某个基元素 $e_\beta$，规定
     $$f\colon\ \sum e_\alpha d_\alpha\mapsto e_\beta d_\beta .$$
     即 $f$ 是到 $e_\beta$ 生成的一维子空间的投影。$f\in I$ 并且 $f(e_\beta)=e_\beta$ 不是零映射。
 
 $\blacksquare$
 
 
-最后我们来说明 $n$ 和 $D$ 是唯一确定的，即若 $n'$ 和 $D'$ 使得 $A\cong {\rm Mat}_n(D)\cong {\rm Mat}_{n'}(D')$，则 $n=n'$ 且 $D\cong D'$。从上面的证明中我们已经看到 $n$ 是 $A$ 分解为极小左理想 $M$ 直和的重数，从而是唯一确定的。而除环 $D={\rm Hom}_A(M,M)$ 是其唯一不可约模的 $A-$ 自同态环，所以也是唯一确定的。
+最后我们来说明 $n$ 和 $D$ 是唯一确定的，即若 $n'$ 和 $D'$ 使得 $A\cong {\rm Mat}_n(D)\cong {\rm Mat}_{n'}(D')$，则 $n=n'$ 且 $D\cong D'$。从上面的证明中我们已经看到 $n$ 是 $A$ 分解为极小左理想 $M$ 直和的重数，从而是唯一确定的。而除环 $D={\rm Hom}_A(M,M)$ 是其唯一不可约模的 $A$-自同态环，所以也是唯一确定的。
 
-[^4]: 除环上的向量空间与域上的向量空间的一个显著不同是：如果 $V$ 是一个左 $D-$ 向量空间且 $\dim _DV=n$，则其 $D-$ 自同态环 ${\rm End}_D(V)\cong {\rm Mat}_n(D^{\rm op})$，这里 $D^{\rm op}$ 是 $D$ 的反环。但是如果 $V$ 是右 $D-$ 向量空间，并且把 ${\rm End}_D(V)$ 在 $V$ 上的作用写在左边的话（即把 $V$ 看作是 $({\rm End}_D(V), D)-$ 双模），则 ${\rm End}_D(V)\cong {\rm Mat}_n(D)$。
+[^4]: 除环上的向量空间与域上的向量空间的一个显著不同是：如果 $V$ 是一个左 $D$-向量空间且 $\dim _DV=n$，则其 $D$-自同态环 ${\rm End}_D(V)\cong {\rm Mat}_n(D^{\rm op})$，这里 $D^{\rm op}$ 是 $D$ 的反环。但是如果 $V$ 是右 $D$-向量空间，并且把 ${\rm End}_D(V)$ 在 $V$ 上的作用写在左边的话（即把 $V$ 看作是 $({\rm End}_D(V), D)$-双模），则 ${\rm End}_D(V)\cong {\rm Mat}_n(D)$。
 
 [^5]:  记 $i_k$ 是从 $M$ 到 $\oplus_{i=1}^nM$ 的第 $k$ 个分量的嵌入映射：
 $$i_k: m\to(0, 0,\ldots, m,\ldots, 0).$$
